@@ -6,7 +6,6 @@
       "artist": "Traditional",
       "category": "single-string",
       "difficulty": "beginner",
-      "lessonId": "single-string-basics",
       "tempo": 88,
       "tuning": "standard",
       "favorite": false,
@@ -138,7 +137,13 @@
       "tags": [
         "single-string",
         "beginner"
-      ]
+      ],
+      "groupId": "single-string-basics",
+      "description": "beginner guitar arrangement",
+      "playback": {
+        "sound": "acoustic",
+        "volume": 0.22
+      }
     },
     {
       "id": "open-string-warmup",
@@ -146,7 +151,6 @@
       "artist": "PlayMySong exercise",
       "category": "single-string",
       "difficulty": "beginner",
-      "lessonId": "single-string-basics",
       "tempo": 72,
       "tuning": "standard",
       "favorite": false,
@@ -199,7 +203,13 @@
       "tags": [
         "single-string",
         "beginner"
-      ]
+      ],
+      "groupId": "single-string-basics",
+      "description": "beginner guitar arrangement",
+      "playback": {
+        "sound": "acoustic",
+        "volume": 0.22
+      }
     }
   ],
   "groups": [
