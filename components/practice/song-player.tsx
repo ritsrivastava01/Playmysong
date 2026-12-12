@@ -11,8 +11,8 @@ type SongNote = { fret: number; beats: number } | { rest: true; beats: number };
 type SongRow = { string: string; notes: SongNote[] };
 type Song = {
   id: string; title: string; artist: string; category: string; difficulty: string;
-  lessonId: string; tempo: number; tuning: string; favorite: boolean; isActive: boolean;
-  tags: string[]; arrangement: { rows: SongRow[] };
+  groupId: string; tempo: number; tuning: string; favorite: boolean; isActive: boolean;
+  tags: string[]; description: string; playback: { sound: string; volume: number }; arrangement: { rows: SongRow[] };
 };
 const songConfig = rawSongConfig as { songs: Song[] };
 type PlaybackStep = { string: string; fret: number; beats: number; rowIndex: number; noteIndex: number } | { rest: true; beats: number };
@@ -89,8 +89,8 @@ export function SongPlayer({ songId }: { songId: string }) {
           if (stringIndex === undefined) throw new Error("Unsupported guitar string");
           await playGuitarNote(
             fretNote(stringIndex, step.fret).midi,
-            "acoustic",
-            0.22,
+            song.playback.sound,
+            song.playback.volume,
             Math.max(0.16, durationMs / 1000 * 0.9),
           );
         } catch {
