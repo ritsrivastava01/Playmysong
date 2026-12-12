@@ -26,9 +26,9 @@ export function SongPlayer({ songId }: { songId: string }) {
     if (!song) return [];
     return song.arrangement.rows.flatMap((row, rowIndex) =>
       row.notes.map((note, noteIndex): PlaybackStep =>
-        "rest" in note
-          ? { rest: true, beats: note.beats }
-          : { string: row.string, fret: note.fret, beats: note.beats, rowIndex, noteIndex },
+        "fret" in note
+          ? { string: row.string, fret: note.fret, beats: note.beats, rowIndex, noteIndex }
+          : { rest: true, beats: note.beats },
       ),
     );
   }, [song]);
@@ -113,8 +113,8 @@ export function SongPlayer({ songId }: { songId: string }) {
         {song.arrangement.rows.map((row, rowIndex) => {
           const visibleNotes = row.notes
             .map((note, noteIndex) => ({ note, noteIndex }))
-            .filter(({ note }) => !("rest" in note));
-          const highlightedFrets = visibleNotes.map(({ note }) => (note as { fret: number }).fret);
+            .filter(({ note }) => "fret" in note);
+          const highlightedFrets = visibleNotes.map(({ note }) => note.fret);
           const activeNote = steps[active];
           const activeIndex = activeNote && !("rest" in activeNote) && activeNote.rowIndex === rowIndex
             ? visibleNotes.findIndex(({ noteIndex }) => noteIndex === activeNote.noteIndex)
