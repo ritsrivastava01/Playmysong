@@ -10,7 +10,7 @@ type Step = { stringIndex: number; fret: number; beats: number } | { rest: true;
 const arrangements: Record<string, { tempo: number; steps: Step[] }> = {
   "happy-birthday": {
     tempo: 88,
-    // Simplified beginner melody on the high-e string, in G major.
+    // Simplified beginner melody on the D string, in G major.
     steps: [
       { stringIndex: 2, fret: 0, beats: 0.5 }, { stringIndex: 2, fret: 0, beats: 0.5 },
       { stringIndex: 2, fret: 2, beats: 1 }, { stringIndex: 2, fret: 0, beats: 1 },
