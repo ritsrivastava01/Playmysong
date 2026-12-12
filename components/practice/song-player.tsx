@@ -68,25 +68,15 @@ export function SongPlayer({ songId }: { songId: string }) {
   );
   const stringIndex = currentNote?.stringIndex ?? firstNote?.stringIndex ?? 0;
   const activeFret = currentNote?.fret ?? null;
-  const usedFrets = arrangement
-    ? Array.from(
-        new Set(
-          arrangement.steps
-            .filter((step): step is Exclude<Step, { rest: true }> => !("rest" in step))
-            .map((step) => step.fret),
-        ),
-      )
-    : [];
-
-  useEffect(() => {
-    if (activeFret === null) return;
-    const container = fretboardRef.current;
-    const marker = markerRefs.current[activeFret];
-    if (!container || !marker) return;
-
-    const targetLeft = marker.offsetLeft - container.clientWidth / 2 + marker.clientWidth / 2;
-    container.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
-  }, [activeFret]);
+  const rowRanges = songId === "happy-birthday"
+    ? [[0, 6], [6, 12], [12, 19], [19, 25]]
+    : [[0, 5], [5, 9]];
+  const rows = rowRanges.map(([start, end]) =>
+    arrangement.steps.slice(start, end).map((step, offset) => ({
+      step,
+      stepIndex: start + offset,
+    })).filter(({ step }) => !("rest" in step)),
+  );
 
   if (!arrangement) {
     return (
@@ -151,68 +141,44 @@ export function SongPlayer({ songId }: { songId: string }) {
 
   return (
     <section className="w-full overflow-hidden rounded-2xl border border-white/[.08] bg-[#11130f]/90 p-3 sm:p-4">
-      <div className="flex items-center gap-3">
-        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-[#c8f169]/40 bg-[#c8f169]/10 text-sm font-bold text-[#c8f169]">
-          {stringLabels[stringIndex]}
-        </span>
-
-        <div
-          ref={fretboardRef}
-          className="min-w-0 flex-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-          aria-label={`Frets on the ${stringLabels[stringIndex]} string`}
-        >
-          <div className="relative flex h-14 items-center" style={{ width: `${(MAX_FRET + 1) * FRET_CELL_WIDTH}px` }}>
-            <div className="absolute left-0 right-0 top-1/2 h-[3px] -translate-y-1/2 rounded-full bg-[#9a9d8f]/70" />
-            {Array.from({ length: MAX_FRET + 1 }, (_, fret) => {
-              const isUsed = usedFrets.includes(fret);
-              const isActive = activeFret === fret;
-              return (
-                <div
-                  key={fret}
-                  ref={(element) => {
-                    if (isUsed) markerRefs.current[fret] = element;
-                  }}
-                  className="relative z-10 grid h-14 shrink-0 place-items-center"
-                  style={{ width: FRET_CELL_WIDTH }}
-                >
-                  {isUsed && (
-                    <span
-                      className={`grid h-9 w-9 place-items-center rounded-full border text-xs font-bold transition-colors duration-150 ${
+      <div className="space-y-2" aria-label={`Song notes on the ${stringLabels[stringIndex]} string`}>
+        {rows.map((row, rowIndex) => (
+          <div key={rowIndex} className="flex items-center gap-2">
+            <span className="w-6 shrink-0 text-center text-xs font-bold text-[#c8f169]">
+              {stringLabels[row[0] ? ("rest" in row[0].step ? stringIndex : row[0].step.stringIndex) : stringIndex]}
+            </span>
+            <div className="relative min-w-0 flex-1">
+              <div className="absolute inset-x-0 top-1/2 h-[2px] -translate-y-1/2 rounded-full bg-[#9a9d8f]/70" />
+              <div className="relative grid grid-cols-7 items-center gap-1">
+                {row.map(({ step, stepIndex }) => {
+                  if ("rest" in step) return null;
+                  const isActive = active === stepIndex;
+                  return (
+                    <div key={stepIndex} className="relative z-10 flex justify-center">
+                      <span className={`grid h-7 w-7 place-items-center rounded-full border text-[10px] font-bold transition-colors duration-150 ${
                         isActive
-                          ? "border-[#c8f169] bg-[#c8f169] text-[#15190e] shadow-[0_0_16px_rgba(200,241,105,.38)]"
+                          ? "border-[#c8f169] bg-[#c8f169] text-[#15190e] shadow-[0_0_12px_rgba(200,241,105,.38)]"
                           : "border-white/25 bg-[#252920] text-[#d5d9ce]"
-                      }`}
-                    >
-                      {fret === 0 ? "○" : fret}
-                    </span>
-                  )}
-                </div>
-              );
-            })}
+                      }`}>
+                        {step.fret === 0 ? "○" : step.fret}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
           </div>
-        </div>
+        ))}
       </div>
 
       <div className="mt-4 flex items-center justify-center gap-5">
-        <button
-          type="button"
-          onClick={() => {
-            stop();
-            setActive(-1);
-            setFinished(false);
-            start(0);
-          }}
-          aria-label="Restart song"
-          className="grid h-10 w-10 place-items-center rounded-full border border-white/15 text-[#aeb3a5] transition hover:bg-white/10"
-        >
+        <button type="button" onClick={() => { stop(); setActive(-1); setFinished(false); start(0); }}
+          aria-label="Restart song" className="grid h-10 w-10 place-items-center rounded-full border border-white/15 text-[#aeb3a5] transition hover:bg-white/10">
           <RotateCcw size={17} />
         </button>
-        <button
-          type="button"
-          onClick={() => (playing ? stop() : start(finished ? 0 : Math.max(0, active)))}
+        <button type="button" onClick={() => (playing ? stop() : start(finished ? 0 : Math.max(0, active)))}
           aria-label={playing ? "Pause playback" : "Start playback"}
-          className="grid h-12 w-12 place-items-center rounded-full bg-[#c8f169] text-[#15190e] shadow-[0_0_16px_rgba(200,241,105,.2)] transition hover:brightness-110"
-        >
+          className="grid h-12 w-12 place-items-center rounded-full bg-[#c8f169] text-[#15190e] shadow-[0_0_16px_rgba(200,241,105,.2)] transition hover:brightness-110">
           {playing ? <Pause size={20} /> : <Play size={20} fill="currentColor" />}
         </button>
       </div>
