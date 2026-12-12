@@ -5,9 +5,16 @@ import { Pause, Play, RotateCcw } from "lucide-react";
 import { fretNote } from "../../lib/music/notes";
 import { playGuitarNote } from "../../lib/audio/guitar-synth";
 import { SingleStringFretboard } from "../guitar/single-string-fretboard";
-import songConfig from "../../config/songs.json";
+import rawSongConfig from "../../config/songs.json";
 
-type Song = (typeof songConfig.songs)[number];
+type SongNote = { fret: number; beats: number } | { rest: true; beats: number };
+type SongRow = { string: string; notes: SongNote[] };
+type Song = {
+  id: string; title: string; artist: string; category: string; difficulty: string;
+  lessonId: string; tempo: number; tuning: string; favorite: boolean; isActive: boolean;
+  tags: string[]; arrangement: { rows: SongRow[] };
+};
+const songConfig = rawSongConfig as { songs: Song[] };
 type PlaybackStep = { string: string; fret: number; beats: number; rowIndex: number; noteIndex: number } | { rest: true; beats: number };
 
 const STRING_INDEX: Record<string, number> = { E: 0, A: 1, D: 2, G: 3, B: 4, e: 5 };
