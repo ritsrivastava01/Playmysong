@@ -8,8 +8,8 @@ import rawSongConfig from "../config/songs.json";
 
 type Song = {
   id: string; title: string; artist: string; category: string; difficulty: string;
-  lessonId: string; tempo: number; tuning: string; favorite: boolean; isActive: boolean;
-  tags: string[]; arrangement: { rows: { string: string; notes: ({ fret: number; beats: number } | { rest: true; beats: number })[] }[] };
+  groupId: string; tempo: number; tuning: string; favorite: boolean; isActive: boolean;
+  tags: string[]; description: string; playback: { sound: string; volume: number }; arrangement: { rows: { string: string; notes: ({ fret: number; beats: number } | { rest: true; beats: number })[] }[] };
 };
 type LessonGroup = { id: string; number: string; title: string; level: string; strings: string; description: string; duration: string };
 const config = rawSongConfig as { songs: Song[]; groups: LessonGroup[] };
@@ -30,7 +30,7 @@ export function DailyPracticeApp() {
   const songs = useMemo(() => config.songs.filter((song) => song.isActive), []);
   const groups = config.groups;
   const group = groups.find((item) => item.id === groupId) ?? groups[0];
-  const groupSongs = songs.filter((song) => song.lessonId === groupId);
+  const groupSongs = songs.filter((song) => song.groupId === groupId);
   const song = groupSongs.find((item) => item.id === selectedSongId) ?? groupSongs[0];
   const filtered = songs.filter((item) => {
     const searchable = [item.title, item.artist, item.category, ...item.tags].join(" ").toLowerCase();
@@ -38,7 +38,7 @@ export function DailyPracticeApp() {
   });
 
   const openSong = (item: Song) => {
-    setGroupId(item.lessonId);
+    setGroupId(item.groupId);
     setSelectedSongId(item.id);
     setTab("Practice");
     setShowFullPractice(false);
