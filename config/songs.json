@@ -1,0 +1,197 @@
+{
+  "songs": [
+    {
+      "id": "happy-birthday",
+      "title": "Happy Birthday",
+      "artist": "Traditional",
+      "category": "single-string",
+      "difficulty": "beginner",
+      "lessonId": "single-string-basics",
+      "tempo": 88,
+      "tuning": "standard",
+      "favorite": false,
+      "isActive": true,
+      "arrangement": {
+        "rows": [
+          {
+            "string": "e",
+            "notes": [
+              {
+                "fret": 0,
+                "beats": 0.5
+              },
+              {
+                "fret": 0,
+                "beats": 0.5
+              },
+              {
+                "fret": 2,
+                "beats": 1
+              },
+              {
+                "fret": 0,
+                "beats": 1
+              },
+              {
+                "fret": 5,
+                "beats": 1
+              },
+              {
+                "fret": 4,
+                "beats": 2
+              }
+            ]
+          },
+          {
+            "string": "e",
+            "notes": [
+              {
+                "fret": 0,
+                "beats": 0.5
+              },
+              {
+                "fret": 0,
+                "beats": 0.5
+              },
+              {
+                "fret": 2,
+                "beats": 1
+              },
+              {
+                "fret": 0,
+                "beats": 1
+              },
+              {
+                "fret": 7,
+                "beats": 1
+              },
+              {
+                "fret": 5,
+                "beats": 2
+              }
+            ]
+          },
+          {
+            "string": "e",
+            "notes": [
+              {
+                "fret": 0,
+                "beats": 0.5
+              },
+              {
+                "fret": 0,
+                "beats": 0.5
+              },
+              {
+                "fret": 12,
+                "beats": 1
+              },
+              {
+                "fret": 9,
+                "beats": 1
+              },
+              {
+                "fret": 5,
+                "beats": 1
+              },
+              {
+                "fret": 4,
+                "beats": 1
+              }
+            ]
+          },
+          {
+            "string": "e",
+            "notes": [
+              {
+                "fret": 10,
+                "beats": 0.5
+              },
+              {
+                "fret": 10,
+                "beats": 0.5
+              },
+              {
+                "fret": 9,
+                "beats": 1
+              },
+              {
+                "fret": 5,
+                "beats": 1
+              },
+              {
+                "fret": 7,
+                "beats": 1
+              },
+              {
+                "fret": 5,
+                "beats": 2
+              },
+              {
+                "rest": true,
+                "beats": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "open-string-warmup",
+      "title": "Open-string warm-up",
+      "artist": "PlayMySong exercise",
+      "category": "single-string",
+      "difficulty": "beginner",
+      "lessonId": "single-string-basics",
+      "tempo": 72,
+      "tuning": "standard",
+      "favorite": false,
+      "isActive": true,
+      "arrangement": {
+        "rows": [
+          {
+            "string": "G",
+            "notes": [
+              {
+                "fret": 0,
+                "beats": 1
+              },
+              {
+                "fret": 2,
+                "beats": 1
+              },
+              {
+                "fret": 3,
+                "beats": 1
+              },
+              {
+                "fret": 5,
+                "beats": 2
+              },
+              {
+                "rest": true,
+                "beats": 1
+              },
+              {
+                "fret": 5,
+                "beats": 1
+              },
+              {
+                "fret": 3,
+                "beats": 1
+              },
+              {
+                "fret": 2,
+                "beats": 1
+              },
+              {
+                "fret": 0,
+                "beats": 2
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
