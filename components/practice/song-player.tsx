@@ -12,19 +12,19 @@ const arrangements: Record<string, { tempo: number; steps: Step[] }> = {
     tempo: 88,
     // Simplified beginner melody on the high-e string, in G major.
     steps: [
-      { stringIndex: 5, fret: 10, beats: 0.5 }, { stringIndex: 5, fret: 10, beats: 0.5 },
-      { stringIndex: 5, fret: 12, beats: 1 }, { stringIndex: 5, fret: 10, beats: 1 },
-      { stringIndex: 5, fret: 3, beats: 1 }, { stringIndex: 5, fret: 2, beats: 2 },
-      { stringIndex: 5, fret: 10, beats: 0.5 }, { stringIndex: 5, fret: 10, beats: 0.5 },
-      { stringIndex: 5, fret: 12, beats: 1 }, { stringIndex: 5, fret: 10, beats: 1 },
-      { stringIndex: 5, fret: 5, beats: 1 }, { stringIndex: 5, fret: 3, beats: 2 },
-      { stringIndex: 5, fret: 10, beats: 0.5 }, { stringIndex: 5, fret: 10, beats: 0.5 },
-      { stringIndex: 5, fret: 10, beats: 1 }, { stringIndex: 5, fret: 7, beats: 1 },
-      { stringIndex: 5, fret: 3, beats: 1 }, { stringIndex: 5, fret: 2, beats: 1 },
-      { stringIndex: 5, fret: 12, beats: 2 },
-      { stringIndex: 5, fret: 8, beats: 0.5 }, { stringIndex: 5, fret: 8, beats: 0.5 },
-      { stringIndex: 5, fret: 7, beats: 1 }, { stringIndex: 5, fret: 3, beats: 1 },
-      { stringIndex: 5, fret: 5, beats: 1 }, { stringIndex: 5, fret: 3, beats: 2 },
+      { stringIndex: 2, fret: 0, beats: 0.5 }, { stringIndex: 2, fret: 0, beats: 0.5 },
+      { stringIndex: 2, fret: 2, beats: 1 }, { stringIndex: 2, fret: 0, beats: 1 },
+      { stringIndex: 2, fret: 5, beats: 1 }, { stringIndex: 2, fret: 4, beats: 2 },
+      { stringIndex: 2, fret: 0, beats: 0.5 }, { stringIndex: 2, fret: 0, beats: 0.5 },
+      { stringIndex: 2, fret: 2, beats: 1 }, { stringIndex: 2, fret: 0, beats: 1 },
+      { stringIndex: 2, fret: 7, beats: 1 }, { stringIndex: 2, fret: 5, beats: 2 },
+      { stringIndex: 2, fret: 0, beats: 0.5 }, { stringIndex: 2, fret: 0, beats: 0.5 },
+      { stringIndex: 2, fret: 0, beats: 1 }, { stringIndex: 2, fret: 9, beats: 1 },
+      { stringIndex: 2, fret: 5, beats: 1 }, { stringIndex: 2, fret: 4, beats: 1 },
+      { stringIndex: 2, fret: 2, beats: 2 },
+      { stringIndex: 2, fret: 10, beats: 0.5 }, { stringIndex: 2, fret: 10, beats: 0.5 },
+      { stringIndex: 2, fret: 9, beats: 1 }, { stringIndex: 2, fret: 5, beats: 1 },
+      { stringIndex: 2, fret: 7, beats: 1 }, { stringIndex: 2, fret: 5, beats: 2 },
       { rest: true, beats: 1 },
     ],
   },
@@ -113,7 +113,7 @@ export function SongPlayer({ songId }: { songId: string }) {
   return (
     <div className="mt-3 rounded-xl border border-white/[.08] bg-[#11130f]/75 p-3 sm:p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div><p className="text-xs font-semibold text-[#e8ebdf]">Listen & play along</p><p className="mt-1 text-[10px] text-[#858b7e]">Simplified beginner melody · {stringNames[arrangement.steps.find((s) => !("rest" in s)) && !("rest" in arrangement.steps[0]) ? (arrangement.steps[0] as {stringIndex:number}).stringIndex : 5]}</p></div>
+        <div><p className="text-xs font-semibold text-[#e8ebdf]">Listen & play along</p><p className="mt-1 text-[10px] text-[#858b7e]">Simplified beginner melody · {stringNames[(arrangement.steps.find((s) => !("rest" in s)) as {stringIndex:number}).stringIndex]}</p></div>
         <span className="rounded-full bg-[#c8f169]/10 px-2.5 py-1 text-[10px] font-semibold text-[#c8f169]">{tempo} BPM</span>
       </div>
 
@@ -126,7 +126,7 @@ export function SongPlayer({ songId }: { songId: string }) {
 
       <div className="mt-2 rounded-lg bg-[#1a1d17] p-3">
         <div className="mb-2 flex items-center justify-between"><span className="text-[11px] font-semibold text-[#c8f169]">{stringNames[currentString]} string</span><span className="text-[10px] text-[#858b7e]">{currentFret === null ? (playing ? "Pause" : finished ? "Completed" : "Ready") : `Fret ${currentFret}`}</span></div>
-        <div className="grid grid-cols-13 gap-1">
+        <div className="grid grid-cols-[repeat(13,minmax(0,1fr))] gap-1">
           {Array.from({ length: 13 }, (_, fret) => <div key={fret} className={`grid h-9 min-w-0 place-items-center rounded-md border text-xs font-bold ${currentFret === fret ? "border-[#c8f169] bg-[#c8f169] text-[#15190e] shadow-[0_0_14px_rgba(200,241,105,.25)]" : "border-white/[.07] bg-white/[.035] text-[#969b91]"}`}>{fret}</div>)}
         </div>
         <p className="mt-2 text-[10px] text-[#777d70]">0 = open string · Yellow number = current fret</p>
