@@ -210,6 +210,84 @@
         "sound": "acoustic",
         "volume": 0.22
       }
+    },
+    {
+      "id": "kal-ho-naa-ho",
+      "title": "Kal Ho Naa Ho — beginner practice",
+      "artist": "Sonu Nigam",
+      "category": "bollywood",
+      "difficulty": "beginner",
+      "tempo": 76,
+      "tuning": "standard",
+      "isActive": true,
+      "arrangement": {
+        "rows": [
+          {
+            "string": "e",
+            "notes": [
+              {
+                "fret": 0,
+                "beats": 1
+              },
+              {
+                "fret": 2,
+                "beats": 1
+              },
+              {
+                "fret": 3,
+                "beats": 1
+              },
+              {
+                "fret": 2,
+                "beats": 1
+              },
+              {
+                "fret": 0,
+                "beats": 1
+              },
+              {
+                "fret": 3,
+                "beats": 1
+              },
+              {
+                "fret": 5,
+                "beats": 2
+              },
+              {
+                "rest": true,
+                "beats": 1
+              },
+              {
+                "fret": 5,
+                "beats": 1
+              },
+              {
+                "fret": 3,
+                "beats": 1
+              },
+              {
+                "fret": 2,
+                "beats": 1
+              },
+              {
+                "fret": 0,
+                "beats": 2
+              }
+            ]
+          }
+        ]
+      },
+      "tags": [
+        "bollywood",
+        "single-string",
+        "beginner"
+      ],
+      "groupId": "bollywood-easy",
+      "description": "Original single-string beginner exercise created for this song entry; it is not the film's exact melody.",
+      "playback": {
+        "sound": "acoustic",
+        "volume": 0.22
+      }
     }
   ],
   "groups": [
