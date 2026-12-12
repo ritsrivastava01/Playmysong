@@ -63,10 +63,10 @@ export function SongPlayer({ songId }: { songId: string }) {
 
   const currentStep = arrangement && active >= 0 ? arrangement.steps[active] : null;
   const currentNote = currentStep && !("rest" in currentStep) ? currentStep : null;
-  const stringIndex =
-    currentNote?.stringIndex ??
-    arrangement?.steps.find((step) => !("rest" in step))?.stringIndex ??
-    0;
+  const firstNote = arrangement?.steps.find(
+    (step): step is Exclude<Step, { rest: true }> => !("rest" in step),
+  );
+  const stringIndex = currentNote?.stringIndex ?? firstNote?.stringIndex ?? 0;
   const activeFret = currentNote?.fret ?? null;
   const usedFrets = arrangement
     ? Array.from(
