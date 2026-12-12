@@ -1,48 +1,20 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Pause, Play, RotateCcw } from "lucide-react";
 import { fretNote } from "../../lib/music/notes";
 import { playGuitarNote } from "../../lib/audio/guitar-synth";
 import { SingleStringFretboard } from "../guitar/single-string-fretboard";
+import songConfig from "../../config/songs.json";
 
-type Step = { stringIndex: number; fret: number; beats: number } | { rest: true; beats: number };
+type Song = (typeof songConfig.songs)[number];
+type Note = { fret: number; beats: number } | { rest: true; beats: number };
+type PlaybackStep = { string: string; fret: number; beats: number; rowIndex: number; noteIndex: number } | { rest: true; beats: number };
 
-const arrangements: Record<string, { tempo: number; steps: Step[] }> = {
-  "happy-birthday": {
-    tempo: 88,
-    steps: [
-      { stringIndex: 5, fret: 0, beats: 0.5 }, { stringIndex: 5, fret: 0, beats: 0.5 },
-      { stringIndex: 5, fret: 2, beats: 1 }, { stringIndex: 5, fret: 0, beats: 1 },
-      { stringIndex: 5, fret: 5, beats: 1 }, { stringIndex: 5, fret: 4, beats: 2 },
-      { stringIndex: 5, fret: 0, beats: 0.5 }, { stringIndex: 5, fret: 0, beats: 0.5 },
-      { stringIndex: 5, fret: 2, beats: 1 }, { stringIndex: 5, fret: 0, beats: 1 },
-      { stringIndex: 5, fret: 7, beats: 1 }, { stringIndex: 5, fret: 5, beats: 2 },
-      { stringIndex: 5, fret: 0, beats: 0.5 }, { stringIndex: 5, fret: 0, beats: 0.5 },
-      { stringIndex: 5, fret: 12, beats: 1 }, { stringIndex: 5, fret: 9, beats: 1 },
-      { stringIndex: 5, fret: 5, beats: 1 }, { stringIndex: 5, fret: 4, beats: 1 },
-      { stringIndex: 5, fret: 10, beats: 0.5 }, { stringIndex: 5, fret: 10, beats: 0.5 },
-      { stringIndex: 5, fret: 9, beats: 1 }, { stringIndex: 5, fret: 5, beats: 1 },
-      { stringIndex: 5, fret: 7, beats: 1 }, { stringIndex: 5, fret: 5, beats: 2 },
-      { rest: true, beats: 1 },
-    ],
-  },
-  "open-string-warmup": {
-    tempo: 72,
-    steps: [
-      { stringIndex: 3, fret: 0, beats: 1 }, { stringIndex: 3, fret: 2, beats: 1 },
-      { stringIndex: 3, fret: 3, beats: 1 }, { stringIndex: 3, fret: 5, beats: 2 },
-      { rest: true, beats: 1 }, { stringIndex: 3, fret: 5, beats: 1 },
-      { stringIndex: 3, fret: 3, beats: 1 }, { stringIndex: 3, fret: 2, beats: 1 },
-      { stringIndex: 3, fret: 0, beats: 2 },
-    ],
-  },
-};
-
-const stringLabels = ["E", "A", "D", "G", "B", "E"];
+const STRING_INDEX: Record<string, number> = { E: 0, A: 1, D: 2, G: 3, B: 4, e: 5 };
 
 export function SongPlayer({ songId }: { songId: string }) {
-  const arrangement = arrangements[songId];
+  const song = songConfig.songs.find((item) => item.id === songId && item.isActive) as Song | undefined;
   const [active, setActive] = useState(-1);
   const [playing, setPlaying] = useState(false);
   const [finished, setFinished] = useState(false);
@@ -51,6 +23,17 @@ export function SongPlayer({ songId }: { songId: string }) {
   const cursor = useRef(0);
   const cancelled = useRef(false);
 
+  const steps = useMemo<PlaybackStep[]>(() => {
+    if (!song) return [];
+    return song.arrangement.rows.flatMap((row, rowIndex) =>
+      row.notes.map((note, noteIndex): PlaybackStep =>
+        "rest" in note
+          ? { rest: true, beats: note.beats }
+          : { string: row.string, fret: note.fret, beats: note.beats, rowIndex, noteIndex },
+      ),
+    );
+  }, [song]);
+
   useEffect(() => {
     return () => {
       cancelled.current = true;
@@ -58,26 +41,10 @@ export function SongPlayer({ songId }: { songId: string }) {
     };
   }, []);
 
-  const currentStep = arrangement && active >= 0 ? arrangement.steps[active] : null;
-  const currentNote = currentStep && !("rest" in currentStep) ? currentStep : null;
-  const firstNote = arrangement?.steps.find(
-    (step): step is Exclude<Step, { rest: true }> => !("rest" in step),
-  );
-  const stringIndex = currentNote?.stringIndex ?? firstNote?.stringIndex ?? 0;
-  const rowRanges = songId === "happy-birthday"
-    ? [[0, 6], [6, 12], [12, 18], [18, 24]]
-    : [[0, 5], [5, 9]];
-  const rows = rowRanges.map(([start, end]) =>
-    arrangement.steps.slice(start, end).map((step, offset) => ({
-      step,
-      stepIndex: start + offset,
-    })).filter(({ step }) => !("rest" in step)),
-  );
-
-  if (!arrangement) {
+  if (!song) {
     return (
       <div className="rounded-xl border border-white/[.07] bg-[#191b18] p-4 text-xs leading-5 text-[#b9a77d]">
-        This song's beginner fret arrangement is still being verified. It will appear here when ready.
+        This song does not have an active arrangement yet. Add its notes to config/songs.json when ready.
       </div>
     );
   }
@@ -99,21 +66,23 @@ export function SongPlayer({ songId }: { songId: string }) {
     const playNext = async () => {
       if (cancelled.current) return;
       const index = cursor.current;
-      if (index >= arrangement.steps.length) {
+      if (index >= steps.length) {
         setPlaying(false);
         setFinished(true);
         setActive(-1);
         return;
       }
 
-      const step = arrangement.steps[index];
-      const durationMs = step.beats * 60000 / arrangement.tempo;
+      const step = steps[index];
+      const durationMs = step.beats * 60000 / song.tempo;
       setActive(index);
 
       if (!("rest" in step)) {
         try {
+          const stringIndex = STRING_INDEX[step.string];
+          if (stringIndex === undefined) throw new Error("Unsupported guitar string");
           await playGuitarNote(
-            fretNote(step.stringIndex, step.fret).midi,
+            fretNote(stringIndex, step.fret).midi,
             "acoustic",
             0.22,
             Math.max(0.16, durationMs / 1000 * 0.9),
@@ -137,14 +106,24 @@ export function SongPlayer({ songId }: { songId: string }) {
 
   return (
     <section className="w-full overflow-hidden rounded-2xl border border-white/[.08] bg-[#11130f]/90 p-3 sm:p-4">
-      <div className="space-y-2" aria-label={`Song notes on the ${stringLabels[stringIndex]} string`}>
-        {rows.map((row, rowIndex) => {
-          const highlightedFrets = row.map(({ step }) => ("rest" in step ? 0 : step.fret));
-          const activeIndex = row.findIndex(({ stepIndex }) => stepIndex === active);
+      <div className="mb-3 flex items-center justify-between text-[10px] text-[#969b91]">
+        <span>{song.category.replaceAll("-", " ")} · {song.difficulty}</span>
+        <span>{song.tempo} BPM</span>
+      </div>
+      <div className="space-y-2" aria-label={`Song notes for ${song.title}`}>
+        {song.arrangement.rows.map((row, rowIndex) => {
+          const visibleNotes = row.notes
+            .map((note, noteIndex) => ({ note, noteIndex }))
+            .filter(({ note }) => !("rest" in note));
+          const highlightedFrets = visibleNotes.map(({ note }) => (note as { fret: number }).fret);
+          const activeNote = steps[active];
+          const activeIndex = activeNote && !("rest" in activeNote) && activeNote.rowIndex === rowIndex
+            ? visibleNotes.findIndex(({ noteIndex }) => noteIndex === activeNote.noteIndex)
+            : -1;
           return (
             <SingleStringFretboard
               key={rowIndex}
-              string={stringLabels[stringIndex]}
+              string={row.string}
               highlightedFrets={highlightedFrets}
               activeIndex={activeIndex}
             />
