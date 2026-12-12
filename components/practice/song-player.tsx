@@ -120,7 +120,12 @@ export function SongPlayer({ songId }: { songId: string }) {
         {song.arrangement.rows.map((row, rowIndex) => {
           const visibleNotes = row.notes
             .map((note, noteIndex) => ({ note, noteIndex }))
-            .filter(({ note }) => "fret" in note);
+            .filter(
+              (entry): entry is {
+                note: Extract<SongNote, { fret: number }>;
+                noteIndex: number;
+              } => "fret" in entry.note,
+            );
           const highlightedFrets = visibleNotes.map(({ note }) => note.fret);
           const activeNote = steps[active];
           const activeIndex = activeNote && !("rest" in activeNote) && activeNote.rowIndex === rowIndex
