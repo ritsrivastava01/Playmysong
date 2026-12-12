@@ -11,8 +11,8 @@ type SongNote = { fret: number; beats: number } | { rest: true; beats: number };
 type SongRow = { string: string; notes: SongNote[] };
 type Song = {
   id: string; title: string; artist: string; category: string; difficulty: string;
-  groupId: string; tempo: number; tuning: string; favorite: boolean; isActive: boolean;
-  tags: string[]; description: string; playback: { sound: string; volume: number }; arrangement: { rows: SongRow[] };
+  groupId: string; tempo: number; tuning: string; isActive: boolean;
+  tags: string[]; description: string; playback: { sound: "acoustic" | "electric"; volume: number }; arrangement: { rows: SongRow[] };
 };
 const songConfig = rawSongConfig as { songs: Song[] };
 type PlaybackStep = { string: string; fret: number; beats: number; rowIndex: number; noteIndex: number } | { rest: true; beats: number };
