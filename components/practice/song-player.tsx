@@ -8,7 +8,6 @@ import { SingleStringFretboard } from "../guitar/single-string-fretboard";
 import songConfig from "../../config/songs.json";
 
 type Song = (typeof songConfig.songs)[number];
-type Note = { fret: number; beats: number } | { rest: true; beats: number };
 type PlaybackStep = { string: string; fret: number; beats: number; rowIndex: number; noteIndex: number } | { rest: true; beats: number };
 
 const STRING_INDEX: Record<string, number> = { E: 0, A: 1, D: 2, G: 3, B: 4, e: 5 };
