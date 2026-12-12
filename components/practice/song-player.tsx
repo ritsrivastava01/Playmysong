@@ -39,8 +39,6 @@ const arrangements: Record<string, { tempo: number; steps: Step[] }> = {
 };
 
 const stringLabels = ["E", "A", "D", "G", "B", "e"];
-const MAX_FRET = 12;
-const FRET_CELL_WIDTH = 56;
 
 export function SongPlayer({ songId }: { songId: string }) {
   const arrangement = arrangements[songId];
@@ -51,8 +49,6 @@ export function SongPlayer({ songId }: { songId: string }) {
   const timer = useRef<number | null>(null);
   const cursor = useRef(0);
   const cancelled = useRef(false);
-  const fretboardRef = useRef<HTMLDivElement>(null);
-  const markerRefs = useRef<Record<number, HTMLDivElement | null>>({});
 
   useEffect(() => {
     return () => {
@@ -67,7 +63,6 @@ export function SongPlayer({ songId }: { songId: string }) {
     (step): step is Exclude<Step, { rest: true }> => !("rest" in step),
   );
   const stringIndex = currentNote?.stringIndex ?? firstNote?.stringIndex ?? 0;
-  const activeFret = currentNote?.fret ?? null;
   const rowRanges = songId === "happy-birthday"
     ? [[0, 6], [6, 12], [12, 19], [19, 25]]
     : [[0, 5], [5, 9]];
