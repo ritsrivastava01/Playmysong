@@ -134,7 +134,11 @@
             ]
           }
         ]
-      }
+      },
+      "tags": [
+        "single-string",
+        "beginner"
+      ]
     },
     {
       "id": "open-string-warmup",
@@ -191,7 +195,58 @@
             ]
           }
         ]
-      }
+      },
+      "tags": [
+        "single-string",
+        "beginner"
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "single-string-basics",
+      "number": "01",
+      "title": "Single-string basics",
+      "level": "Very easy",
+      "strings": "1 string",
+      "description": "Get comfortable with open strings and the first few frets.",
+      "duration": "5–10 min"
+    },
+    {
+      "id": "bollywood-easy",
+      "number": "02",
+      "title": "Bollywood easy tunes",
+      "level": "Easy",
+      "strings": "1 string",
+      "description": "Recognise familiar melodies while moving between nearby frets.",
+      "duration": "5–10 min"
+    },
+    {
+      "id": "two-string-melodies",
+      "number": "03",
+      "title": "Two-string melodies",
+      "level": "Easy+",
+      "strings": "Up to 2 strings",
+      "description": "Practise changing strings without losing the rhythm.",
+      "duration": "10 min"
+    },
+    {
+      "id": "finger-movement",
+      "number": "04",
+      "title": "Finger movement",
+      "level": "Intermediate",
+      "strings": "1–2 strings",
+      "description": "Build cleaner fret changes, timing and finger independence.",
+      "duration": "10–15 min"
+    },
+    {
+      "id": "complete-song-practice",
+      "number": "05",
+      "title": "Complete song practice",
+      "level": "Intermediate+",
+      "strings": "1–2 strings",
+      "description": "Join short melody phrases into longer song sections.",
+      "duration": "15 min"
     }
   ]
 }
