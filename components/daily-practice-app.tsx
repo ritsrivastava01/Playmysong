@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { AudioLines, ChevronRight, Guitar, House, Library, Music2, Search, Sparkles, Trophy } from "lucide-react";
+import { ChevronRight, Guitar, House, Library, Music2, Search, Sparkles, Trophy } from "lucide-react";
 import { PracticePlayer } from "./practice/practice-player";
 import { SongPlayer } from "./practice/song-player";
 import rawSongConfig from "../config/songs.json";
