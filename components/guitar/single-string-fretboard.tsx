@@ -20,14 +20,16 @@ export function SingleStringFretboard({
   const activeFret = activeIndex >= 0 ? highlightedFrets[activeIndex] : undefined;
   const mobileFrets = highlightedFrets;
 
-  const renderFret = (fret: number, key: string | number, active: boolean) => (
+  const renderFret = (fret: number, key: string | number, active: boolean, highlighted = false) => (
     <span
       key={key}
       aria-label={`${string} string, fret ${fret}${active ? ", active note" : ""}`}
       className={`relative z-10 grid h-7 w-7 shrink-0 place-items-center rounded-full border text-[10px] font-bold transition-colors duration-150 ${
         active
           ? "border-[#c8f169] bg-[#c8f169] text-[#15190e] shadow-[0_0_12px_rgba(200,241,105,.38)]"
-          : "border-white/25 bg-[#252920] text-[#d5d9ce]"
+          : highlighted
+            ? "border-[#c8f169]/70 bg-[#c8f169]/15 text-[#c8f169]"
+            : "border-white/25 bg-[#252920] text-[#d5d9ce]"
       }`}
     >
       {fret === 0 ? "○" : fret}
@@ -48,7 +50,7 @@ export function SingleStringFretboard({
       <div className="relative hidden min-w-0 flex-1 items-center justify-around gap-1 md:flex">
         <div className="absolute inset-x-0 top-1/2 h-[2px] -translate-y-1/2 rounded-full bg-[#9a9d8f]/70" />
         {Array.from({ length: maxFret + 1 }, (_, fret) =>
-          renderFret(fret, fret, fret === activeFret),
+          renderFret(fret, fret, fret === activeFret, highlightedFrets.includes(fret)),
         )}
       </div>
     </div>
