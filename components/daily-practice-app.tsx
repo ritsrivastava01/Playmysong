@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { AudioLines, BookOpen, CheckCircle2, ChevronRight, CircleHelp, Compass, Guitar, House, Library, Music2, Search, Sparkles, Trophy } from "lucide-react";
+import { AudioLines, CheckCircle2, ChevronRight, CircleHelp, Guitar, House, Library, Music2, Search, Sparkles, Trophy } from "lucide-react";
 import { PracticePlayer } from "./practice/practice-player";
 import groups from "../data/daily-practice.json";
 
@@ -42,7 +42,7 @@ export function DailyPracticeApp() {
 
       {tab === "Practice" && <div className="space-y-7 py-7 sm:py-10">
         <section className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end"><div><p className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#a7b987]"><Sparkles size={14}/> Beginner learning path</p><h1 className="text-3xl font-semibold sm:text-4xl">Daily guitar practice</h1><p className="mt-2 max-w-xl text-sm leading-6 text-[#969b91]">Five simple stages. Start with one string, then work your way up to complete melodies.</p></div><span className="w-fit rounded-2xl border border-white/10 bg-white/[0.035] px-4 py-3 text-sm"><strong className="text-[#c8f169]">15 min</strong><span className="text-[#969b91]"> · daily goal</span></span></section>
-        <section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">{groups.map((g) => <GroupCard key={g.id} group={g} selected={groupId === g.id} onClick={() => setGroupId(g.id}/>)}</section>
+        <section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">{groups.map((g) => <GroupCard key={g.id} group={g} selected={groupId === g.id} onClick={() => setGroupId(g.id)}/>)}</section>
         <section className="rounded-[26px] border border-white/10 bg-[#191b18] p-5 sm:p-6"><div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center"><div><p className="text-xs font-semibold uppercase tracking-widest text-[#a7b987]">Selected group</p><h2 className="mt-1 text-xl font-semibold">{selectedGroup.title}</h2><p className="mt-1 text-sm text-[#969b91]">{selectedGroup.description}</p></div><span className="w-fit rounded-full bg-[#c8f169]/10 px-3 py-1.5 text-xs text-[#c8f169]">{selectedGroup.level} · {selectedGroup.strings}</span></div><div className="mt-5 grid gap-2 sm:grid-cols-2">{selectedGroup.songs.map((song) => <SongRow key={song.id} song={song} onClick={() => setTab("Songs")}/>)}</div></section>
         <section id="interactive-player" className="scroll-mt-24"><div className="mb-4"><h2 className="text-xl font-semibold">Interactive guitar practice</h2><p className="mt-1 text-sm text-[#969b91]">Hear each note, follow the fretboard and try playing it yourself.</p></div><PracticePlayer/></section>
       </div>}
