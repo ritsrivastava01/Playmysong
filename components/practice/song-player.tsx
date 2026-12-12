@@ -86,10 +86,11 @@ export function SongPlayer({ songId }: { songId: string }) {
         return;
       }
       const step = arrangement.steps[index];
+      const duration = step.beats * 60000 / tempo;
       setActiveStep(index);
       if (!("rest" in step)) {
         try {
-          await playGuitarNote(fretNote(step.stringIndex, step.fret).midi, "acoustic");
+          await playGuitarNote(fretNote(step.stringIndex, step.fret).midi, "acoustic", 0.22, Math.max(0.16, duration / 1000 * 0.9));
         } catch {
           setError("Sound could not start. Tap Play again and allow audio for this site.");
           setPlaying(false);
@@ -97,7 +98,6 @@ export function SongPlayer({ songId }: { songId: string }) {
         }
       }
       if (cancelled.current) return;
-      const duration = step.beats * 60000 / tempo;
       timer.current = window.setTimeout(() => {
         cursor.current = index + 1;
         void runStep();
