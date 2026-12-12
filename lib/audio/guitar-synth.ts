@@ -25,6 +25,7 @@ export async function playGuitarNote(
   midi: number,
   tone: GuitarTone,
   volume = 0.22,
+  noteDurationSeconds?: number,
 ) {
   const context = getContext();
 
@@ -44,7 +45,7 @@ export async function playGuitarNote(
   // a suspended/stale audio clock.
   const now = context.currentTime + 0.015;
   const fundamental = midiToFrequency(midi);
-  const duration = tone === "acoustic" ? 1.35 : 1.05;
+  const duration = noteDurationSeconds ?? (tone === "acoustic" ? 1.35 : 1.05);
 
   const output = context.createGain();
   const filter = context.createBiquadFilter();
