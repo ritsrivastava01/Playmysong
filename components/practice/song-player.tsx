@@ -11,19 +11,19 @@ const arrangements: Record<string, { tempo: number; steps: Step[] }> = {
   "happy-birthday": {
     tempo: 88,
     steps: [
-      { stringIndex: 2, fret: 0, beats: 0.5 }, { stringIndex: 2, fret: 0, beats: 0.5 },
-      { stringIndex: 2, fret: 2, beats: 1 }, { stringIndex: 2, fret: 0, beats: 1 },
-      { stringIndex: 2, fret: 5, beats: 1 }, { stringIndex: 2, fret: 4, beats: 2 },
-      { stringIndex: 2, fret: 0, beats: 0.5 }, { stringIndex: 2, fret: 0, beats: 0.5 },
-      { stringIndex: 2, fret: 2, beats: 1 }, { stringIndex: 2, fret: 0, beats: 1 },
-      { stringIndex: 2, fret: 7, beats: 1 }, { stringIndex: 2, fret: 5, beats: 2 },
-      { stringIndex: 2, fret: 0, beats: 0.5 }, { stringIndex: 2, fret: 0, beats: 0.5 },
-      { stringIndex: 2, fret: 0, beats: 1 }, { stringIndex: 2, fret: 9, beats: 1 },
-      { stringIndex: 2, fret: 5, beats: 1 }, { stringIndex: 2, fret: 4, beats: 1 },
-      { stringIndex: 2, fret: 2, beats: 2 }, { stringIndex: 2, fret: 10, beats: 0.5 },
-      { stringIndex: 2, fret: 10, beats: 0.5 }, { stringIndex: 2, fret: 9, beats: 1 },
-      { stringIndex: 2, fret: 5, beats: 1 }, { stringIndex: 2, fret: 7, beats: 1 },
-      { stringIndex: 2, fret: 5, beats: 2 }, { rest: true, beats: 1 },
+      { stringIndex: 0, fret: 0, beats: 0.5 }, { stringIndex: 0, fret: 0, beats: 0.5 },
+      { stringIndex: 0, fret: 2, beats: 1 }, { stringIndex: 0, fret: 0, beats: 1 },
+      { stringIndex: 0, fret: 5, beats: 1 }, { stringIndex: 0, fret: 4, beats: 2 },
+      { stringIndex: 0, fret: 0, beats: 0.5 }, { stringIndex: 0, fret: 0, beats: 0.5 },
+      { stringIndex: 0, fret: 2, beats: 1 }, { stringIndex: 0, fret: 0, beats: 1 },
+      { stringIndex: 0, fret: 7, beats: 1 }, { stringIndex: 0, fret: 5, beats: 2 },
+      { stringIndex: 0, fret: 0, beats: 0.5 }, { stringIndex: 0, fret: 0, beats: 0.5 },
+      { stringIndex: 0, fret: 0, beats: 1 }, { stringIndex: 0, fret: 9, beats: 1 },
+      { stringIndex: 0, fret: 5, beats: 1 }, { stringIndex: 0, fret: 4, beats: 1 },
+      { stringIndex: 0, fret: 10, beats: 0.5 }, { stringIndex: 0, fret: 10, beats: 0.5 },
+      { stringIndex: 0, fret: 9, beats: 1 }, { stringIndex: 0, fret: 5, beats: 1 },
+      { stringIndex: 0, fret: 7, beats: 1 }, { stringIndex: 0, fret: 5, beats: 2 },
+      { rest: true, beats: 1 },
     ],
   },
   "open-string-warmup": {
@@ -64,7 +64,7 @@ export function SongPlayer({ songId }: { songId: string }) {
   );
   const stringIndex = currentNote?.stringIndex ?? firstNote?.stringIndex ?? 0;
   const rowRanges = songId === "happy-birthday"
-    ? [[0, 6], [6, 12], [12, 19], [19, 25]]
+    ? [[0, 6], [6, 12], [12, 18], [18, 24]]
     : [[0, 5], [5, 9]];
   const rows = rowRanges.map(([start, end]) =>
     arrangement.steps.slice(start, end).map((step, offset) => ({
