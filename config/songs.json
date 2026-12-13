@@ -17,27 +17,39 @@
             "notes": [
               {
                 "fret": 0,
-                "beats": 0.5
+                "beats": 0.5,
+                "lyricCue": "Happy",
+                "lyricLine": 0
               },
               {
                 "fret": 0,
-                "beats": 0.5
+                "beats": 0.5,
+                "lyricCue": "Happy",
+                "lyricLine": 0
               },
               {
                 "fret": 2,
-                "beats": 1
+                "beats": 1,
+                "lyricCue": "Birthday",
+                "lyricLine": 0
               },
               {
                 "fret": 0,
-                "beats": 1
+                "beats": 1,
+                "lyricCue": "Birthday",
+                "lyricLine": 0
               },
               {
                 "fret": 5,
-                "beats": 1
+                "beats": 1,
+                "lyricCue": "to",
+                "lyricLine": 0
               },
               {
                 "fret": 4,
-                "beats": 2
+                "beats": 2,
+                "lyricCue": "you",
+                "lyricLine": 0
               }
             ]
           },
@@ -46,27 +58,39 @@
             "notes": [
               {
                 "fret": 0,
-                "beats": 0.5
+                "beats": 0.5,
+                "lyricCue": "Happy",
+                "lyricLine": 1
               },
               {
                 "fret": 0,
-                "beats": 0.5
+                "beats": 0.5,
+                "lyricCue": "Happy",
+                "lyricLine": 1
               },
               {
                 "fret": 2,
-                "beats": 1
+                "beats": 1,
+                "lyricCue": "Birthday",
+                "lyricLine": 1
               },
               {
                 "fret": 0,
-                "beats": 1
+                "beats": 1,
+                "lyricCue": "Birthday",
+                "lyricLine": 1
               },
               {
                 "fret": 7,
-                "beats": 1
+                "beats": 1,
+                "lyricCue": "dear",
+                "lyricLine": 1
               },
               {
                 "fret": 5,
-                "beats": 2
+                "beats": 2,
+                "lyricCue": "[name]",
+                "lyricLine": 1
               }
             ]
           },
@@ -75,27 +99,39 @@
             "notes": [
               {
                 "fret": 0,
-                "beats": 0.5
+                "beats": 0.5,
+                "lyricCue": "Happy",
+                "lyricLine": 2
               },
               {
                 "fret": 0,
-                "beats": 0.5
+                "beats": 0.5,
+                "lyricCue": "Happy",
+                "lyricLine": 2
               },
               {
                 "fret": 12,
-                "beats": 1
+                "beats": 1,
+                "lyricCue": "Birthday",
+                "lyricLine": 2
               },
               {
                 "fret": 9,
-                "beats": 1
+                "beats": 1,
+                "lyricCue": "Birthday",
+                "lyricLine": 2
               },
               {
                 "fret": 5,
-                "beats": 1
+                "beats": 1,
+                "lyricCue": "to",
+                "lyricLine": 2
               },
               {
                 "fret": 4,
-                "beats": 1
+                "beats": 1,
+                "lyricCue": "you",
+                "lyricLine": 2
               }
             ]
           },
@@ -104,27 +140,39 @@
             "notes": [
               {
                 "fret": 10,
-                "beats": 0.5
+                "beats": 0.5,
+                "lyricCue": "Happy",
+                "lyricLine": 3
               },
               {
                 "fret": 10,
-                "beats": 0.5
+                "beats": 0.5,
+                "lyricCue": "Happy",
+                "lyricLine": 3
               },
               {
                 "fret": 9,
-                "beats": 1
+                "beats": 1,
+                "lyricCue": "Birthday",
+                "lyricLine": 3
               },
               {
                 "fret": 5,
-                "beats": 1
+                "beats": 1,
+                "lyricCue": "Birthday",
+                "lyricLine": 3
               },
               {
                 "fret": 7,
-                "beats": 1
+                "beats": 1,
+                "lyricCue": "to",
+                "lyricLine": 3
               },
               {
                 "fret": 5,
-                "beats": 2
+                "beats": 2,
+                "lyricCue": "you",
+                "lyricLine": 3
               },
               {
                 "rest": true,
@@ -229,152 +277,182 @@
               {
                 "fret": 8,
                 "beats": 1,
-                "lyricCue": "Har"
+                "lyricCue": "हर",
+                "lyricLine": 0
               },
               {
                 "fret": 7,
                 "beats": 1,
-                "lyricCue": "Har"
+                "lyricCue": "हर",
+                "lyricLine": 0
               },
               {
                 "fret": 8,
                 "beats": 1,
-                "lyricCue": "ghadi"
+                "lyricCue": "घड़ी",
+                "lyricLine": 0
               },
               {
                 "fret": 7,
                 "beats": 1,
-                "lyricCue": "ghadi"
+                "lyricCue": "घड़ी",
+                "lyricLine": 0
               },
               {
                 "fret": 8,
                 "beats": 1,
-                "lyricCue": "badal"
+                "lyricCue": "बदल",
+                "lyricLine": 0
               },
               {
                 "fret": 7,
                 "beats": 1,
-                "lyricCue": "badal"
+                "lyricCue": "बदल",
+                "lyricLine": 0
               },
               {
                 "fret": 8,
                 "beats": 1,
-                "lyricCue": "raha"
+                "lyricCue": "रही",
+                "lyricLine": 0
               },
               {
                 "fret": 12,
                 "beats": 1,
-                "lyricCue": "raha"
+                "lyricCue": "रही",
+                "lyricLine": 0
               },
               {
                 "fret": 10,
                 "beats": 1,
-                "lyricCue": "hai"
+                "lyricCue": "है",
+                "lyricLine": 0
               },
               {
                 "fret": 8,
                 "beats": 1,
-                "lyricCue": "roop"
+                "lyricCue": "रूप",
+                "lyricLine": 0
               },
               {
                 "fret": 7,
                 "beats": 1,
-                "lyricCue": "roop"
+                "lyricCue": "रूप",
+                "lyricLine": 0
               },
               {
                 "fret": 5,
                 "beats": 1,
-                "lyricCue": "zindagi"
+                "lyricCue": "ज़िंदगी",
+                "lyricLine": 0
               },
               {
                 "fret": 7,
                 "beats": 1,
-                "lyricCue": "zindagi"
+                "lyricCue": "ज़िंदगी",
+                "lyricLine": 0
               },
               {
                 "fret": 5,
                 "beats": 1,
-                "lyricCue": "zindagi"
+                "lyricCue": "ज़िंदगी",
+                "lyricLine": 0
               },
               {
                 "fret": 7,
                 "beats": 2,
-                "lyricCue": "zindagi"
+                "lyricCue": "ज़िंदगी",
+                "lyricLine": 0
               },
               {
                 "fret": 8,
                 "beats": 1,
-                "lyricCue": "Chhaav"
+                "lyricCue": "छाँव",
+                "lyricLine": 1
               },
               {
                 "fret": 7,
                 "beats": 1,
-                "lyricCue": "Chhaav"
+                "lyricCue": "छाँव",
+                "lyricLine": 1
               },
               {
                 "fret": 8,
                 "beats": 1,
-                "lyricCue": "hai"
+                "lyricCue": "है",
+                "lyricLine": 1
               },
               {
                 "fret": 7,
                 "beats": 1,
-                "lyricCue": "kabhi"
+                "lyricCue": "कभी",
+                "lyricLine": 1
               },
               {
                 "fret": 8,
                 "beats": 1,
-                "lyricCue": "kabhi"
+                "lyricCue": "कभी",
+                "lyricLine": 1
               },
               {
                 "fret": 7,
                 "beats": 1,
-                "lyricCue": "kabhi"
+                "lyricCue": "कभी",
+                "lyricLine": 1
               },
               {
                 "fret": 8,
                 "beats": 1,
-                "lyricCue": "kabhi"
+                "lyricCue": "कभी",
+                "lyricLine": 1
               },
               {
                 "fret": 12,
                 "beats": 1,
-                "lyricCue": "hai"
+                "lyricCue": "है",
+                "lyricLine": 1
               },
               {
                 "fret": 10,
                 "beats": 1,
-                "lyricCue": "dhoop"
+                "lyricCue": "धूप",
+                "lyricLine": 1
               },
               {
                 "fret": 8,
                 "beats": 1,
-                "lyricCue": "dhoop"
+                "lyricCue": "धूप",
+                "lyricLine": 1
               },
               {
                 "fret": 7,
                 "beats": 1,
-                "lyricCue": "zindagi"
+                "lyricCue": "ज़िंदगी",
+                "lyricLine": 1
               },
               {
                 "fret": 5,
                 "beats": 1,
-                "lyricCue": "zindagi"
+                "lyricCue": "ज़िंदगी",
+                "lyricLine": 1
               },
               {
                 "fret": 7,
                 "beats": 1,
-                "lyricCue": "zindagi"
+                "lyricCue": "ज़िंदगी",
+                "lyricLine": 1
               },
               {
                 "fret": 5,
                 "beats": 1,
-                "lyricCue": "zindagi"
+                "lyricCue": "ज़िंदगी",
+                "lyricLine": 1
               },
               {
                 "fret": 7,
                 "beats": 2,
-                "lyricCue": "zindagi"
+                "lyricCue": "ज़िंदगी",
+                "lyricLine": 1
               }
             ]
           }
