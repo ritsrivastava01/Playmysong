@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { AudioLines, Guitar, Headphones, Mic, MicOff, Pause, Play, RotateCcw, SkipBack, SkipForward, Volume2 } from "lucide-react";
 import { PitchDetector } from "pitchy";
 import { Fretboard, type FretPosition } from "../guitar/fretboard";
-import { playGuitarNote, type GuitarTone } from "../../lib/audio/guitar-synth";
+import { playGuitarNote, stopGuitar, type GuitarTone } from "../../lib/audio/guitar-synth";
 import { fretNote } from "../../lib/music/notes";
 
 const exercises = [
@@ -52,7 +52,7 @@ export function PracticePlayer() {
   const playPosition = async (position: FretPosition) => {
     setSelected(position);
     try {
-      await playGuitarNote(fretNote(position.stringIndex, position.fret).midi, tone);
+      await playGuitarNote(fretNote(position.stringIndex, position.fret).midi, tone, 0.82, 0.72, position.stringIndex);
       setError("");
     } catch {
       setError("Audio could not start. Tap the note again to enable sound.");
@@ -63,6 +63,7 @@ export function PracticePlayer() {
     setPlaying(false);
     if (timer.current !== null) window.clearInterval(timer.current);
     timer.current = null;
+    stopGuitar();
   };
 
   const stopListening = () => {
@@ -184,7 +185,7 @@ export function PracticePlayer() {
       const position = exercise.notes[cursor.current];
       setActive(cursor.current);
       setSelected(position);
-      void playGuitarNote(fretNote(position.stringIndex, position.fret).midi, tone)
+      void playGuitarNote(fretNote(position.stringIndex, position.fret).midi, tone, 0.82, interval * 0.9, position.stringIndex)
         .catch(() => setError("Audio could not start. Tap a note to enable sound."));
     }, interval);
     return () => { if (timer.current !== null) window.clearInterval(timer.current); timer.current = null; };
@@ -231,7 +232,7 @@ export function PracticePlayer() {
 
   const chooseTone = (next: GuitarTone) => {
     setTone(next);
-    if (selected) void playGuitarNote(fretNote(selected.stringIndex, selected.fret).midi, next)
+    if (selected) void playGuitarNote(fretNote(selected.stringIndex, selected.fret).midi, next, 0.82, 0.72, selected.stringIndex)
       .catch(() => setError("Audio could not start. Tap again to enable sound."));
   };
 
@@ -250,7 +251,7 @@ export function PracticePlayer() {
           completed={completed}
           target={listenState === "listening" ? target : null}
           onSelect={(stringIndex, fret) => setSelected({ stringIndex, fret })}
-          onPlay={(stringIndex, fret) => { void playGuitarNote(fretNote(stringIndex, fret).midi, tone).catch(() => setError("Audio could not start. Tap again to enable sound.")); }}
+          onPlay={(stringIndex, fret) => { void playGuitarNote(fretNote(stringIndex, fret).midi, tone, 0.82, 0.72, stringIndex).catch(() => setError("Audio could not start. Tap again to enable sound.")); }}
         /></div>
         {selected && <p className="mt-3 text-xs text-[#aeb3a5]">Selected: <strong className="text-[#c8f169]">{fretNote(selected.stringIndex, selected.fret).name}</strong> · string {["Low E","A","D","G","B","High e"][selected.stringIndex]} · fret {selected.fret}</p>}
       </div>
