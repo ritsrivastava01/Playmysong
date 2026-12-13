@@ -309,7 +309,7 @@ export function PracticePlayer() {
             <li>• Keep your guitar close to the microphone.</li>
             <li>• Use headphones for the reference sound to avoid microphone feedback.</li>
           </ul>
-          <p className="mt-4 rounded-xl bg-white/[0.04] p-3 text-[11px] leading-5 text-[#858b7e]">Microphone detection checks pitch. It cannot yet distinguish the same pitch played on different strings, so it marks the exercise's expected fret when the correct pitch is heard.</p>
+          <p className="mt-4 rounded-xl bg-white/[0.04] p-3 text-[11px] leading-5 text-[#858b7e]">Microphone detection checks pitch. It cannot yet distinguish the same pitch played on different strings, so it marks the exercise&apos;s expected fret when the correct pitch is heard.</p>
         </aside>
       </div>
     </section>

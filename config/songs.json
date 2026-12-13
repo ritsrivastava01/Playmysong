@@ -1,0 +1,341 @@
+{
+  "songs": [
+    {
+      "id": "happy-birthday",
+      "title": "Happy Birthday",
+      "artist": "Traditional",
+      "category": "single-string",
+      "difficulty": "beginner",
+      "tempo": 88,
+      "tuning": "standard",
+      "favorite": false,
+      "isActive": true,
+      "arrangement": {
+        "rows": [
+          {
+            "string": "e",
+            "notes": [
+              {
+                "fret": 0,
+                "beats": 0.5
+              },
+              {
+                "fret": 0,
+                "beats": 0.5
+              },
+              {
+                "fret": 2,
+                "beats": 1
+              },
+              {
+                "fret": 0,
+                "beats": 1
+              },
+              {
+                "fret": 5,
+                "beats": 1
+              },
+              {
+                "fret": 4,
+                "beats": 2
+              }
+            ]
+          },
+          {
+            "string": "e",
+            "notes": [
+              {
+                "fret": 0,
+                "beats": 0.5
+              },
+              {
+                "fret": 0,
+                "beats": 0.5
+              },
+              {
+                "fret": 2,
+                "beats": 1
+              },
+              {
+                "fret": 0,
+                "beats": 1
+              },
+              {
+                "fret": 7,
+                "beats": 1
+              },
+              {
+                "fret": 5,
+                "beats": 2
+              }
+            ]
+          },
+          {
+            "string": "e",
+            "notes": [
+              {
+                "fret": 0,
+                "beats": 0.5
+              },
+              {
+                "fret": 0,
+                "beats": 0.5
+              },
+              {
+                "fret": 12,
+                "beats": 1
+              },
+              {
+                "fret": 9,
+                "beats": 1
+              },
+              {
+                "fret": 5,
+                "beats": 1
+              },
+              {
+                "fret": 4,
+                "beats": 1
+              }
+            ]
+          },
+          {
+            "string": "e",
+            "notes": [
+              {
+                "fret": 10,
+                "beats": 0.5
+              },
+              {
+                "fret": 10,
+                "beats": 0.5
+              },
+              {
+                "fret": 9,
+                "beats": 1
+              },
+              {
+                "fret": 5,
+                "beats": 1
+              },
+              {
+                "fret": 7,
+                "beats": 1
+              },
+              {
+                "fret": 5,
+                "beats": 2
+              },
+              {
+                "rest": true,
+                "beats": 1
+              }
+            ]
+          }
+        ]
+      },
+      "tags": [
+        "single-string",
+        "beginner"
+      ],
+      "groupId": "single-string-basics",
+      "description": "beginner guitar arrangement",
+      "playback": {
+        "sound": "acoustic",
+        "volume": 0.22
+      },
+      "coverImage": "/images/songs/default-song-cover.svg"
+    },
+    {
+      "id": "open-string-warmup",
+      "title": "Open-string warm-up",
+      "artist": "PlayMySong exercise",
+      "category": "single-string",
+      "difficulty": "beginner",
+      "tempo": 72,
+      "tuning": "standard",
+      "favorite": false,
+      "isActive": true,
+      "arrangement": {
+        "rows": [
+          {
+            "string": "G",
+            "notes": [
+              {
+                "fret": 0,
+                "beats": 1
+              },
+              {
+                "fret": 2,
+                "beats": 1
+              },
+              {
+                "fret": 3,
+                "beats": 1
+              },
+              {
+                "fret": 5,
+                "beats": 2
+              },
+              {
+                "rest": true,
+                "beats": 1
+              },
+              {
+                "fret": 5,
+                "beats": 1
+              },
+              {
+                "fret": 3,
+                "beats": 1
+              },
+              {
+                "fret": 2,
+                "beats": 1
+              },
+              {
+                "fret": 0,
+                "beats": 2
+              }
+            ]
+          }
+        ]
+      },
+      "tags": [
+        "single-string",
+        "beginner"
+      ],
+      "groupId": "single-string-basics",
+      "description": "beginner guitar arrangement",
+      "playback": {
+        "sound": "acoustic",
+        "volume": 0.22
+      }
+    },
+    {
+      "id": "kal-ho-naa-ho",
+      "title": "Kal Ho Naa Ho — beginner practice",
+      "artist": "Sonu Nigam",
+      "category": "bollywood",
+      "difficulty": "beginner",
+      "tempo": 76,
+      "tuning": "standard",
+      "isActive": true,
+      "arrangement": {
+        "rows": [
+          {
+            "string": "e",
+            "notes": [
+              {
+                "fret": 0,
+                "beats": 1
+              },
+              {
+                "fret": 2,
+                "beats": 1
+              },
+              {
+                "fret": 3,
+                "beats": 1
+              },
+              {
+                "fret": 2,
+                "beats": 1
+              },
+              {
+                "fret": 0,
+                "beats": 1
+              },
+              {
+                "fret": 3,
+                "beats": 1
+              },
+              {
+                "fret": 5,
+                "beats": 2
+              },
+              {
+                "rest": true,
+                "beats": 1
+              },
+              {
+                "fret": 5,
+                "beats": 1
+              },
+              {
+                "fret": 3,
+                "beats": 1
+              },
+              {
+                "fret": 2,
+                "beats": 1
+              },
+              {
+                "fret": 0,
+                "beats": 2
+              }
+            ]
+          }
+        ]
+      },
+      "tags": [
+        "bollywood",
+        "single-string",
+        "beginner"
+      ],
+      "groupId": "bollywood-easy",
+      "description": "Original single-string beginner exercise created for this song entry; it is not the film's exact melody.",
+      "playback": {
+        "sound": "acoustic",
+        "volume": 0.22
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": "single-string-basics",
+      "number": "01",
+      "title": "Single-string basics",
+      "level": "Very easy",
+      "strings": "1 string",
+      "description": "Get comfortable with open strings and the first few frets.",
+      "duration": "5–10 min"
+    },
+    {
+      "id": "bollywood-easy",
+      "number": "02",
+      "title": "Bollywood easy tunes",
+      "level": "Easy",
+      "strings": "1 string",
+      "description": "Recognise familiar melodies while moving between nearby frets.",
+      "duration": "5–10 min"
+    },
+    {
+      "id": "two-string-melodies",
+      "number": "03",
+      "title": "Two-string melodies",
+      "level": "Easy+",
+      "strings": "Up to 2 strings",
+      "description": "Practise changing strings without losing the rhythm.",
+      "duration": "10 min"
+    },
+    {
+      "id": "finger-movement",
+      "number": "04",
+      "title": "Finger movement",
+      "level": "Intermediate",
+      "strings": "1–2 strings",
+      "description": "Build cleaner fret changes, timing and finger independence.",
+      "duration": "10–15 min"
+    },
+    {
+      "id": "complete-song-practice",
+      "number": "05",
+      "title": "Complete song practice",
+      "level": "Intermediate+",
+      "strings": "1–2 strings",
+      "description": "Join short melody phrases into longer song sections.",
+      "duration": "15 min"
+    }
+  ]
+}

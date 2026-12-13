@@ -1,0 +1,65 @@
+[
+  {
+    "id": "single-string-basics",
+    "number": "01",
+    "title": "Single-string basics",
+    "level": "Very easy",
+    "strings": "1 string",
+    "description": "Get comfortable with open strings and the first few frets.",
+    "duration": "5–10 min",
+    "songs": [
+      { "id": "happy-birthday", "title": "Happy Birthday", "artist": "Traditional", "level": "Very easy", "strings": "High E", "status": "Ready to practise" },
+      { "id": "open-string-warmup", "title": "Open-string warm-up", "artist": "PlayMySong exercise", "level": "Very easy", "strings": "One string", "status": "Ready to practise" }
+    ]
+  },
+  {
+    "id": "bollywood-easy",
+    "number": "02",
+    "title": "Bollywood easy tunes",
+    "level": "Easy",
+    "strings": "1 string",
+    "description": "Recognise familiar melodies while moving between nearby frets.",
+    "duration": "5–10 min",
+    "songs": [
+      { "id": "tum-hi-ho", "title": "Tum Hi Ho", "artist": "Aashiqui 2", "level": "Easy", "strings": "Single-string arrangement", "status": "Arrangement to verify" },
+      { "id": "kal-ho-naa-ho", "title": "Kal Ho Naa Ho", "artist": "Kal Ho Naa Ho", "level": "Easy", "strings": "Single-string arrangement", "status": "Arrangement to verify" }
+    ]
+  },
+  {
+    "id": "two-string-melodies",
+    "number": "03",
+    "title": "Two-string melodies",
+    "level": "Easy+",
+    "strings": "Up to 2 strings",
+    "description": "Practise changing strings without losing the rhythm.",
+    "duration": "10 min",
+    "songs": [
+      { "id": "tujh-mein-rab", "title": "Tujh Mein Rab Dikhta Hai", "artist": "Rab Ne Bana Di Jodi", "level": "Easy+", "strings": "Up to 2 strings", "status": "Arrangement to verify" },
+      { "id": "pehla-nasha", "title": "Pehla Nasha", "artist": "Jo Jeeta Wohi Sikandar", "level": "Easy+", "strings": "Up to 2 strings", "status": "Arrangement to verify" }
+    ]
+  },
+  {
+    "id": "finger-movement",
+    "number": "04",
+    "title": "Finger movement",
+    "level": "Intermediate",
+    "strings": "1–2 strings",
+    "description": "Build cleaner fret changes, timing and finger independence.",
+    "duration": "10–15 min",
+    "songs": [
+      { "id": "fret-transition-drill", "title": "Fret transition drill", "artist": "PlayMySong exercise", "level": "Intermediate", "strings": "1–2 strings", "status": "Coming soon" }
+    ]
+  },
+  {
+    "id": "complete-song-practice",
+    "number": "05",
+    "title": "Complete song practice",
+    "level": "Intermediate+",
+    "strings": "1–2 strings",
+    "description": "Join short melody phrases into longer song sections.",
+    "duration": "15 min",
+    "songs": [
+      { "id": "song-sections", "title": "Join the song sections", "artist": "PlayMySong exercise", "level": "Intermediate+", "strings": "1–2 strings", "status": "Coming soon" }
+    ]
+  }
+]
