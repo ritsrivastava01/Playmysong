@@ -59,6 +59,7 @@ export function SongPlayer({ songId }: { songId: string }) {
     if (timer.current !== null) window.clearTimeout(timer.current);
     timer.current = null;
     setPlaying(false);
+    stopGuitar();
   };
 
   const start = (from = 0) => {
