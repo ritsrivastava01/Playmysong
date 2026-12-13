@@ -266,7 +266,7 @@
       "artist": "Sonu Nigam",
       "category": "bollywood",
       "difficulty": "beginner",
-      "tempo": 82,
+      "tempo": 200,
       "tuning": "standard",
       "isActive": true,
       "arrangement": {
@@ -363,7 +363,12 @@
                 "beats": 1,
                 "lyricCue": "ज़िंदगी",
                 "lyricLine": 0
-              },
+              }
+            ]
+          },
+          {
+            "string": "e",
+            "notes": [
               {
                 "fret": 8,
                 "beats": 0.5,
@@ -455,6 +460,124 @@
                 "lyricLine": 1
               }
             ]
+          },
+          {
+            "string": "e",
+            "notes": [
+              {
+                "fret": 3,
+                "beats": 0.5,
+                "lyricCue": "हर",
+                "lyricLine": 2
+              },
+              {
+                "fret": 5,
+                "beats": 0.5,
+                "lyricCue": "पल",
+                "lyricLine": 2
+              },
+              {
+                "fret": 8,
+                "beats": 0.5,
+                "lyricCue": "यहाँ",
+                "lyricLine": 2
+              },
+              {
+                "fret": 5,
+                "beats": 0.5,
+                "lyricCue": "जी",
+                "lyricLine": 2
+              },
+              {
+                "fret": 1,
+                "beats": 0.5,
+                "lyricCue": "भर",
+                "lyricLine": 2
+              },
+              {
+                "fret": 3,
+                "beats": 0.5,
+                "lyricCue": "जियो",
+                "lyricLine": 2
+              },
+              {
+                "fret": 5,
+                "beats": 0.5,
+                "lyricCue": "जियो",
+                "lyricLine": 2
+              },
+              {
+                "fret": 3,
+                "beats": 1,
+                "lyricCue": "जियो",
+                "lyricLine": 2
+              }
+            ]
+          },
+          {
+            "string": "e",
+            "notes": [
+              {
+                "fret": 3,
+                "beats": 0.5,
+                "lyricCue": "जो",
+                "lyricLine": 3
+              },
+              {
+                "fret": 5,
+                "beats": 0.5,
+                "lyricCue": "है",
+                "lyricLine": 3
+              },
+              {
+                "fret": 8,
+                "beats": 0.5,
+                "lyricCue": "समाँ",
+                "lyricLine": 3
+              },
+              {
+                "fret": 5,
+                "beats": 0.5,
+                "lyricCue": "कल",
+                "lyricLine": 3
+              },
+              {
+                "fret": 3,
+                "beats": 0.5,
+                "lyricCue": "हो",
+                "lyricLine": 3
+              },
+              {
+                "fret": 1,
+                "beats": 0.5,
+                "lyricCue": "ना",
+                "lyricLine": 3
+              },
+              {
+                "fret": 1,
+                "beats": 0.5,
+                "lyricCue": "ना",
+                "lyricLine": 3
+              },
+              {
+                "fret": 6,
+                "beats": 0.5,
+                "lyricCue": "हो",
+                "lyricLine": 3
+              },
+              {
+                "fret": 5,
+                "beats": 0.5,
+                "lyricCue": "हो",
+                "lyricLine": 3
+              },
+              {
+                "fret": 3,
+                "beats": 1,
+                "lyricCue": "हो",
+                "lyricLine": 3
+              }
+            ]
           }
         ]
       },
@@ -464,7 +587,7 @@
         "beginner"
       ],
       "groupId": "bollywood-easy",
-      "description": "A beginner-friendly single-string version of the opening melody. Follow the highlighted fret and lyric cue as each note plays.",
+      "description": "Four opening phrases only, arranged on the high E string. Timing follows the available 200 BPM guitar score as a first-pass playable transcription; verify by listening.",
       "playback": {
         "sound": "acoustic",
         "volume": 0.22
