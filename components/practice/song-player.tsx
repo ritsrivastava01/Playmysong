@@ -110,8 +110,22 @@ export function SongPlayer({ songId }: { songId: string }) {
     void playNext();
   };
 
+  const currentStep = active >= 0 ? steps[active] : undefined;
+  const currentNote = currentStep && !("rest" in currentStep)
+    ? fretNote(STRING_INDEX[currentStep.string], currentStep.fret)
+    : undefined;
+
   return (
     <section className="w-full overflow-hidden rounded-2xl border border-white/[.08] bg-[#11130f]/90 p-3 sm:p-4">
+      {song.id === "kal-ho-naa-ho" && (
+        <div aria-live="polite" className="mb-4 rounded-xl border border-[#c8f169]/20 bg-[#c8f169]/[.07] px-4 py-3 text-center">
+          <p className="text-[9px] font-bold uppercase tracking-[.18em] text-[#a7b987]">Sing along</p>
+          <p className="mt-1 min-h-7 text-lg font-semibold text-[#f4f3ed]">{currentStep && !("rest" in currentStep) ? currentStep.lyricCue ?? "Listen to the melody" : "Press play to follow the words"}</p>
+          {currentNote && currentStep && !("rest" in currentStep) && (
+            <p className="mt-1 text-[10px] text-[#aeb3a5]">High e · Fret {currentStep.fret} · {currentNote.name}</p>
+          )}
+        </div>
+      )}
       <div className="mb-3 flex items-center justify-between text-[10px] text-[#969b91]">
         <span>{song.category.replaceAll("-", " ")} · {song.difficulty}</span>
         <span>{song.tempo} BPM</span>
