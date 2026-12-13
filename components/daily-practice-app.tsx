@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Link from "next/link";
 import { ChevronRight, Guitar, House, Library, Music2, Search, Sparkles, Trophy } from "lucide-react";
 import { PracticePlayer } from "./practice/practice-player";
 import { SongPlayer } from "./practice/song-player";
@@ -36,13 +37,6 @@ export function DailyPracticeApp() {
     return searchable.includes(query.toLowerCase());
   });
 
-  const openSong = (item: Song) => {
-    setGroupId(item.groupId);
-    setSelectedSongId(item.id);
-    setTab("Practice");
-    setShowFullPractice(false);
-  };
-
   return (
     <main className="mx-auto min-h-screen max-w-3xl px-3 pb-[calc(5.5rem+env(safe-area-inset-bottom))] sm:px-7 sm:pb-10">
       <header className="sticky top-0 z-30 -mx-3 flex h-[62px] items-center justify-between border-b border-white/[.08] bg-[#10110f]/95 px-3 backdrop-blur-xl sm:static sm:mx-0 sm:bg-transparent">
@@ -62,7 +56,7 @@ export function DailyPracticeApp() {
 
       {tab === "Songs" && <div className="space-y-4 py-7"><section><p className="text-xs uppercase tracking-widest text-[#a7b987]"><Library size={14} className="mr-2 inline"/>Song library</p><h1 className="text-3xl font-semibold">Find your next tune</h1><p className="mt-2 text-sm text-[#969b91]">Tap a song to open it in Practice.</p></section>
         <label className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[.035] px-4 py-3"><Search size={17}/><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search songs, tags or movies..." className="min-w-0 flex-1 bg-transparent text-sm outline-none"/></label>
-        <div className="space-y-2">{filtered.map((item) => <button key={item.id} onClick={() => openSong(item)} className="flex w-full items-center gap-3 rounded-xl border border-white/10 bg-[#191b18] p-3 text-left"><Music2 size={18} className="text-[#c8f169]"/><span className="min-w-0 flex-1"><b className="block truncate text-sm">{item.title}</b><small className="block text-[#858b7e]">{item.artist} · {item.tags.join(", ")}</small></span><ChevronRight size={15}/></button>)}</div>
+        <div className="space-y-2">{filtered.map((item) => <Link key={item.id} href={`/songs/${item.id}`} className="flex min-h-[76px] w-full items-center gap-3 rounded-xl border border-white/10 bg-[#191b18] p-3 text-left transition hover:border-[#c8f169]/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c8f169]"><Music2 size={18} className="text-[#c8f169]"/><span className="min-w-0 flex-1"><b className="block truncate text-sm">{item.title}</b><small className="block text-[#858b7e]">{item.artist} · {item.tags.join(", ")}</small></span><ChevronRight size={15}/></Link>)}</div>
       </div>}
 
       {tab === "Progress" && <div className="space-y-5 py-7"><p className="text-xs uppercase tracking-widest text-[#a7b987]"><Trophy size={14} className="mr-2 inline"/>Your journey</p><h1 className="text-3xl font-semibold">Practice progress</h1><div className="grid grid-cols-3 gap-2">{[["Lessons","0"],["Minutes","0"],["Streak","0 days"]].map(([label, value]) => <div key={label} className="rounded-xl border border-white/10 bg-[#191b18] p-3"><b className="block text-xl">{value}</b><small className="text-[#969b91]">{label}</small></div>)}</div><div className="space-y-3 rounded-xl border border-white/10 bg-[#191b18] p-4">{groups.map((item) => <div key={item.id} className="flex justify-between text-sm"><span>{item.number} · {item.title}</span><span className="text-xs text-[#858b7e]">Not started</span></div>)}</div></div>}
