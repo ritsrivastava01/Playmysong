@@ -1,8 +1,9 @@
-import { midiToFrequency } from "../music/notes";
+import { instrument, type SoundfontInstrument } from "soundfont-player";
 
 export type GuitarTone = "acoustic" | "electric";
 
 let audioContext: AudioContext | null = null;
+const instruments = new Map<GuitarTone, Promise<SoundfontInstrument>>();
 
 function getContext() {
   const AudioContextClass =
@@ -17,10 +18,24 @@ function getContext() {
   return audioContext;
 }
 
-/**
- * A lightweight plucked-string approximation built with Web Audio.
- * This is synthesized in-browser, not a recording or a guitar sample.
- */
+function loadInstrument(context: AudioContext, tone: GuitarTone) {
+  const cached = instruments.get(tone);
+  if (cached) return cached;
+
+  // Real sampled notes are fetched lazily from the FluidR3 GM soundfont.
+  // The promise is cached so the samples are loaded only once per instrument.
+  const name = tone === "acoustic" ? "acoustic_guitar_steel" : "electric_guitar_clean";
+  const loading = instrument(context, name, {
+    soundfont: "FluidR3_GM",
+    format: "mp3",
+    destination: context.destination,
+    gain: 1,
+  });
+  instruments.set(tone, loading);
+  loading.catch(() => instruments.delete(tone));
+  return loading;
+}
+
 export async function playGuitarNote(
   midi: number,
   tone: GuitarTone,
@@ -29,80 +44,19 @@ export async function playGuitarNote(
 ) {
   const context = getContext();
 
-  // IMPORTANT: request audio activation synchronously in the tap handler.
-  // On iOS Safari, awaiting resume() before creating/starting nodes can lose
-  // the user-activation window and leave the first note silent.
-  // Start the resume request synchronously from the click/tap event. This is
-  // the standard autoplay-policy handshake used across modern browsers.
-  if (context.state !== "running") {
-    await context.resume();
-  }
+  // Resume synchronously from the Play tap to satisfy iOS Safari's audio policy.
+  const resume = context.state === "running" ? Promise.resolve() : context.resume();
+  const loading = loadInstrument(context, tone);
+  await Promise.all([resume, loading]);
+
   if (context.state !== "running") {
     throw new Error("Audio is blocked. Allow sound for this site and tap again.");
   }
 
-  // Schedule only after the context is running so no note is placed against
-  // a suspended/stale audio clock.
-  const now = context.currentTime + 0.015;
-  const fundamental = midiToFrequency(midi);
-  const duration = noteDurationSeconds ?? (tone === "acoustic" ? 1.35 : 1.05);
-
-  const output = context.createGain();
-  const filter = context.createBiquadFilter();
-
-  filter.type = "lowpass";
-  filter.frequency.setValueAtTime(tone === "acoustic" ? 4200 : 6500, now);
-  filter.Q.setValueAtTime(tone === "acoustic" ? 0.65 : 1.1, now);
-  output.gain.setValueAtTime(0.0001, now);
-  output.gain.exponentialRampToValueAtTime(volume, now + 0.012);
-  output.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-  filter.connect(output);
-  output.connect(context.destination);
-
-  // Fundamental plus quieter harmonics gives the note a plucked character.
-  const partials = tone === "acoustic" ? [1, 2, 3, 4] : [1, 2, 3, 5, 7];
-  partials.forEach((partial) => {
-    const oscillator = context.createOscillator();
-    const partialGain = context.createGain();
-
-    oscillator.type = "triangle";
-    oscillator.frequency.setValueAtTime(fundamental * partial, now);
-    partialGain.gain.setValueAtTime(
-      1 / (partial * (tone === "acoustic" ? 1.8 : 1.35)),
-      now,
-    );
-    oscillator.connect(partialGain);
-    partialGain.connect(filter);
-    oscillator.start(now);
-    oscillator.stop(now + duration + 0.04);
-    oscillator.onended = () => {
-      oscillator.disconnect();
-      partialGain.disconnect();
-    };
+  const guitar = await loading;
+  const duration = noteDurationSeconds ?? 1.1;
+  guitar.play(midi, context.currentTime, {
+    duration,
+    gain: Math.max(0, Math.min(1, volume)),
   });
-
-  // A very short attack transient makes the note easier to hear on phones.
-  const pluck = context.createOscillator();
-  const pluckGain = context.createGain();
-  pluck.type = "triangle";
-  pluck.frequency.setValueAtTime(fundamental * 2.03, now);
-  pluckGain.gain.setValueAtTime(0.07, now);
-  pluckGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.055);
-  pluck.connect(pluckGain);
-  pluckGain.connect(filter);
-  pluck.start(now);
-  pluck.stop(now + 0.06);
-  pluck.onended = () => {
-    pluck.disconnect();
-    pluckGain.disconnect();
-  };
-
-  window.setTimeout(() => {
-    try {
-      filter.disconnect();
-      output.disconnect();
-    } catch {
-      // Nodes may already be disconnected after browser audio cleanup.
-    }
-  }, 1700);
 }
