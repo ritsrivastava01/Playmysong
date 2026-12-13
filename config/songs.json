@@ -143,7 +143,8 @@
       "playback": {
         "sound": "acoustic",
         "volume": 0.22
-      }
+      },
+      "coverImage": "/images/songs/default-song-cover.svg"
     },
     {
       "id": "open-string-warmup",
