@@ -14,7 +14,7 @@ export default function SongsPage() {
       <header className="mb-7">
         <p className="text-[10px] uppercase tracking-[.2em] text-[#a7b987]">Your song library</p>
         <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">Pick a song. Play it your way.</h1>
-        <p className="mt-2 max-w-xl text-sm leading-6 text-[#969b91]">Every song has its own lesson, fretboard and playback. Choose one to get started.</p>
+        <p className="mt-2 max-w-xl text-sm leading-6 text-[#969b91]">Choose a song to open its own lesson, explore the notes and play along on the fretboard.</p>
       </header>
       <div className="mb-5 flex items-center justify-between gap-3">
         <span className="text-xs text-[#858b7e]">{songs.length} {songs.length === 1 ? "song" : "songs"} available</span>
