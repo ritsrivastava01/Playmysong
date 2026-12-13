@@ -4,7 +4,6 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Pause, Play, RotateCcw } from "lucide-react";
 import { fretNote } from "../../lib/music/notes";
 import { playGuitarNote } from "../../lib/audio/guitar-synth";
-import { SingleStringFretboard } from "../guitar/single-string-fretboard";
 import rawSongConfig from "../../config/songs.json";
 
 type SongNote = { fret: number; beats: number; lyricCue?: string; lyricLine?: number } | { rest: true; beats: number };
@@ -123,35 +122,15 @@ export function SongPlayer({ songId }: { songId: string }) {
 
   return (
     <section className="w-full overflow-hidden rounded-2xl border border-white/[.08] bg-[#11130f]/90 p-3 sm:p-4">
-      {lyricWords.length > 0 && (
-        <div aria-label={`${song.title} के बोल`} aria-live="polite" className="mb-4 rounded-xl border border-white/[.08] bg-white/[.035] px-4 py-4 text-center">
-          <div className="space-y-1">
-            {lyricLines.map((line) => (
-              <div key={line} className="flex flex-wrap justify-center gap-x-2 gap-y-1">
-                {lyricWords.map((word, index) => word.line === line ? (
-                  <span key={`${word.line}-${word.start}`} className={`text-base font-semibold leading-8 transition-colors duration-150 ${index === activeLyricIndex ? "rounded-md bg-[#c8f169]/15 px-1 text-[#c8f169]" : "text-[#777d72]"}`}>
-                    {word.text}
-                  </span>
-                ) : null)}
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
       <div className="mb-3 flex items-center justify-between text-[10px] text-[#969b91]">
         <span>{song.category.replaceAll("-", " ")} · {song.difficulty}</span>
         <span>{song.tempo} BPM</span>
       </div>
-      <div className="space-y-3" aria-label={`Song notes for ${song.title}`}>
+      <div className="space-y-4" aria-label={`Song notes for ${song.title}`}>
         {song.arrangement.rows.map((row, rowIndex) => {
           const visibleNotes = row.notes
             .map((note, noteIndex) => ({ note, noteIndex }))
-            .filter(
-              (entry): entry is {
-                note: Extract<SongNote, { fret: number }>;
-                noteIndex: number;
-              } => "fret" in entry.note,
-            );
+            .filter((entry): entry is { note: Extract<SongNote, { fret: number }>; noteIndex: number } => "fret" in entry.note);
           const activeNote = steps[active];
           const activeNoteIndex = activeNote && !("rest" in activeNote) && activeNote.rowIndex === rowIndex
             ? activeNote.noteIndex
@@ -161,37 +140,55 @@ export function SongPlayer({ songId }: { songId: string }) {
 
           return (
             <div key={rowIndex} className="space-y-3">
-              {/* Mobile: break long melodies into short, readable five-note rows. */}
-              <div className="space-y-2 md:hidden">
-                {lineGroups.map((lineNotes, lineIndex) => (
-                  <div key={lineIndex} className="space-y-1">
-                    {lineGroups.length > 1 && (
-                      <p className="pl-8 text-[9px] uppercase tracking-wider text-[#73796e]">Phrase {lineIndex + 1}</p>
-                    )}
-                    {Array.from({ length: Math.ceil(lineNotes.length / 5) }, (_, chunkIndex) => {
-                      const chunk = lineNotes.slice(chunkIndex * 5, chunkIndex * 5 + 5);
-                      const chunkActiveIndex = chunk.findIndex(({ noteIndex }) => noteIndex === activeNoteIndex);
-                      return (
-                        <SingleStringFretboard
-                          key={`${lineIndex}-${chunkIndex}`}
-                          string={row.string}
-                          highlightedFrets={chunk.map(({ note }) => note.fret)}
-                          activeIndex={chunkActiveIndex}
-                        />
-                      );
-                    })}
+              {lineGroups.map((lineNotes, lineIndex) => {
+                const wordGroups = lineNotes.reduce<{ text: string; count: number; startNoteIndex: number; endNoteIndex: number }[]>((groups, entry) => {
+                  const cue = entry.note.lyricCue;
+                  if (!cue) return groups;
+                  const previous = groups[groups.length - 1];
+                  if (previous && previous.text === cue) {
+                    previous.count += 1;
+                    previous.endNoteIndex = entry.noteIndex;
+                  } else {
+                    groups.push({ text: cue, count: 1, startNoteIndex: entry.noteIndex, endNoteIndex: entry.noteIndex });
+                  }
+                  return groups;
+                }, []);
+                return (
+                  <div key={lineIndex} className="space-y-2">
+                    <div className="flex items-center gap-2">
+                      <span className="grid h-7 w-7 shrink-0 place-items-center rounded-md bg-[#c8f169] text-xs font-extrabold text-[#15190e]">{row.string}</span>
+                      <div className="relative grid min-w-0 flex-1 items-center" style={{ gridTemplateColumns: `repeat(${lineNotes.length}, minmax(0, 1fr))` }}>
+                        <div className="absolute inset-x-0 top-1/2 h-[2px] -translate-y-1/2 rounded-full bg-[#858b82]/70" />
+                        {lineNotes.map(({ note, noteIndex }, index) => {
+                          const isActive = noteIndex === activeNoteIndex;
+                          return (
+                            <span
+                              key={noteIndex}
+                              aria-label={`${row.string} string, fret ${note.fret}${isActive ? ", active note" : ""}`}
+                              className={`relative z-10 mx-auto grid aspect-square w-full max-w-[27px] min-w-0 place-items-center rounded-full text-[11px] font-bold tabular-nums transition-colors duration-150 ${isActive
+                                ? "bg-[#c8f169] text-[#15190e] shadow-[0_0_12px_rgba(200,241,105,.38)]"
+                                : "bg-[#343a3d] text-[#f0f2ef]"}`}
+                            >
+                              {note.fret}
+                            </span>
+                          );
+                        })}
+                      </div>
+                    </div>
+                    <div className="grid pl-9" style={{ gridTemplateColumns: `repeat(${lineNotes.length}, minmax(0, 1fr))` }} aria-label="Lyrics aligned with notes">
+                      {wordGroups.map((word, wordIndex) => (
+                        <span
+                          key={`${word.startNoteIndex}-${wordIndex}`}
+                          style={{ gridColumn: `span ${word.count} / span ${word.count}` }}
+                          className={`min-w-0 text-center text-[11px] font-semibold leading-5 sm:text-sm ${active >= word.startNoteIndex && active <= word.endNoteIndex ? "text-[#c8f169]" : "text-[#d5d9ce]"}`}
+                        >
+                          {word.text}
+                        </span>
+                      ))}
+                    </div>
                   </div>
-                ))}
-              </div>
-
-              {/* Desktop: retain the full phrase on one fretboard line. */}
-              <div className="hidden md:block">
-                <SingleStringFretboard
-                  string={row.string}
-                  highlightedFrets={visibleNotes.map(({ note }) => note.fret)}
-                  activeIndex={visibleNotes.findIndex(({ noteIndex }) => noteIndex === activeNoteIndex)}
-                />
-              </div>
+                );
+              })}
             </div>
           );
         })}
