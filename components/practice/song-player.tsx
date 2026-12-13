@@ -7,7 +7,7 @@ import { playGuitarNote } from "../../lib/audio/guitar-synth";
 import { SingleStringFretboard } from "../guitar/single-string-fretboard";
 import rawSongConfig from "../../config/songs.json";
 
-type SongNote = { fret: number; beats: number; lyricCue?: string } | { rest: true; beats: number };
+type SongNote = { fret: number; beats: number; lyricCue?: string; lyricLine?: number } | { rest: true; beats: number };
 type SongRow = { string: string; notes: SongNote[] };
 type Song = {
   id: string; title: string; artist: string; category: string; difficulty: string;
@@ -15,7 +15,7 @@ type Song = {
   tags: string[]; description: string; playback: { sound: "acoustic" | "electric"; volume: number }; arrangement: { rows: SongRow[] };
 };
 const songConfig = rawSongConfig as { songs: Song[] };
-type PlaybackStep = { string: string; fret: number; beats: number; lyricCue?: string; rowIndex: number; noteIndex: number } | { rest: true; beats: number };
+type PlaybackStep = { string: string; fret: number; beats: number; lyricCue?: string; lyricLine?: number; rowIndex: number; noteIndex: number } | { rest: true; beats: number };
 
 const STRING_INDEX: Record<string, number> = { E: 0, A: 1, D: 2, G: 3, B: 4, e: 5 };
 
@@ -34,7 +34,7 @@ export function SongPlayer({ songId }: { songId: string }) {
     return song.arrangement.rows.flatMap((row, rowIndex) =>
       row.notes.map((note, noteIndex): PlaybackStep =>
         "fret" in note
-          ? { string: row.string, fret: note.fret, beats: note.beats, lyricCue: note.lyricCue, rowIndex, noteIndex }
+          ? { string: row.string, fret: note.fret, beats: note.beats, lyricCue: note.lyricCue, lyricLine: note.lyricLine, rowIndex, noteIndex }
           : { rest: true, beats: note.beats },
       ),
     );
@@ -111,19 +111,27 @@ export function SongPlayer({ songId }: { songId: string }) {
   };
 
   const currentStep = active >= 0 ? steps[active] : undefined;
-  const currentNote = currentStep && !("rest" in currentStep)
-    ? fretNote(STRING_INDEX[currentStep.string], currentStep.fret)
-    : undefined;
+  const lyricWords = steps.reduce<{ text: string; line: number; start: number; end: number }[]>((words, step, index) => {
+    if ("rest" in step || !step.lyricCue) return words;
+    const line = step.lyricLine ?? 0;
+    const previous = words[words.length - 1];
+    if (previous && previous.text === step.lyricCue && previous.line === line) previous.end = index;
+    else words.push({ text: step.lyricCue, line, start: index, end: index });
+    return words;
+  }, []);
+  const activeLyricIndex = lyricWords.findIndex((word) => active >= word.start && active <= word.end);
 
   return (
     <section className="w-full overflow-hidden rounded-2xl border border-white/[.08] bg-[#11130f]/90 p-3 sm:p-4">
-      {song.id === "kal-ho-naa-ho" && (
-        <div aria-live="polite" className="mb-4 rounded-xl border border-[#c8f169]/20 bg-[#c8f169]/[.07] px-4 py-3 text-center">
-          <p className="text-[9px] font-bold uppercase tracking-[.18em] text-[#a7b987]">Sing along</p>
-          <p className="mt-1 min-h-7 text-lg font-semibold text-[#f4f3ed]">{currentStep && !("rest" in currentStep) ? currentStep.lyricCue ?? "Listen to the melody" : "Press play to follow the words"}</p>
-          {currentNote && currentStep && !("rest" in currentStep) && (
-            <p className="mt-1 text-[10px] text-[#aeb3a5]">High e · Fret {currentStep.fret} · {currentNote.name}</p>
-          )}
+      {lyricWords.length > 0 && (
+        <div aria-label={`${song.title} के बोल`} aria-live="polite" className="mb-4 rounded-xl border border-white/[.08] bg-white/[.035] px-4 py-4 text-center">
+          <div className="flex flex-wrap justify-center gap-x-2 gap-y-2">
+            {lyricWords.map((word, index) => (
+              <span key={`${word.line}-${word.start}`} className={`text-base font-semibold leading-8 transition-colors duration-150 ${index === activeLyricIndex ? "rounded-md bg-[#c8f169]/15 px-1 text-[#c8f169]" : "text-[#777d72]"}`}>
+                {word.text}
+              </span>
+            ))}
+          </div>
         </div>
       )}
       <div className="mb-3 flex items-center justify-between text-[10px] text-[#969b91]">
