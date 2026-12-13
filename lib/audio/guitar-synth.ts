@@ -128,7 +128,7 @@ function postPluck(
     noise: 0.08,
     at,
   });
-  node.port.postMessage({ t: "mute", s: stringIndex, a: 0, at: at + Math.max(0.12, duration) });
+  node.port.postMessage({ t: "mute", s: stringIndex, a: 1, at: at + Math.max(0.12, duration) });
 }
 
 export async function playGuitarNote(
