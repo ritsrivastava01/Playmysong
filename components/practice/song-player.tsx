@@ -142,7 +142,7 @@ export function SongPlayer({ songId }: { songId: string }) {
         <span>{song.category.replaceAll("-", " ")} · {song.difficulty}</span>
         <span>{song.tempo} BPM</span>
       </div>
-      <div className="space-y-2" aria-label={`Song notes for ${song.title}`}>
+      <div className="space-y-3" aria-label={`Song notes for ${song.title}`}>
         {song.arrangement.rows.map((row, rowIndex) => {
           const visibleNotes = row.notes
             .map((note, noteIndex) => ({ note, noteIndex }))
@@ -152,18 +152,47 @@ export function SongPlayer({ songId }: { songId: string }) {
                 noteIndex: number;
               } => "fret" in entry.note,
             );
-          const highlightedFrets = visibleNotes.map(({ note }) => note.fret);
           const activeNote = steps[active];
-          const activeIndex = activeNote && !("rest" in activeNote) && activeNote.rowIndex === rowIndex
-            ? visibleNotes.findIndex(({ noteIndex }) => noteIndex === activeNote.noteIndex)
+          const activeNoteIndex = activeNote && !("rest" in activeNote) && activeNote.rowIndex === rowIndex
+            ? activeNote.noteIndex
             : -1;
+          const lineGroups = [...new Set(visibleNotes.map(({ note }) => note.lyricLine ?? 0))]
+            .map((line) => visibleNotes.filter(({ note }) => (note.lyricLine ?? 0) === line));
+
           return (
-            <SingleStringFretboard
-              key={rowIndex}
-              string={row.string}
-              highlightedFrets={highlightedFrets}
-              activeIndex={activeIndex}
-            />
+            <div key={rowIndex} className="space-y-3">
+              {/* Mobile: break long melodies into short, readable five-note rows. */}
+              <div className="space-y-2 md:hidden">
+                {lineGroups.map((lineNotes, lineIndex) => (
+                  <div key={lineIndex} className="space-y-1">
+                    {lineGroups.length > 1 && (
+                      <p className="pl-8 text-[9px] uppercase tracking-wider text-[#73796e]">Phrase {lineIndex + 1}</p>
+                    )}
+                    {Array.from({ length: Math.ceil(lineNotes.length / 5) }, (_, chunkIndex) => {
+                      const chunk = lineNotes.slice(chunkIndex * 5, chunkIndex * 5 + 5);
+                      const chunkActiveIndex = chunk.findIndex(({ noteIndex }) => noteIndex === activeNoteIndex);
+                      return (
+                        <SingleStringFretboard
+                          key={`${lineIndex}-${chunkIndex}`}
+                          string={row.string}
+                          highlightedFrets={chunk.map(({ note }) => note.fret)}
+                          activeIndex={chunkActiveIndex}
+                        />
+                      );
+                    })}
+                  </div>
+                ))}
+              </div>
+
+              {/* Desktop: retain the full phrase on one fretboard line. */}
+              <div className="hidden md:block">
+                <SingleStringFretboard
+                  string={row.string}
+                  highlightedFrets={visibleNotes.map(({ note }) => note.fret)}
+                  activeIndex={visibleNotes.findIndex(({ noteIndex }) => noteIndex === activeNoteIndex)}
+                />
+              </div>
+            </div>
           );
         })}
       </div>
