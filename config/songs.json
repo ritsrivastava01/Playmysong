@@ -363,6 +363,10 @@
                 "beats": 1,
                 "lyricCue": "ज़िंदगी",
                 "lyricLine": 0
+              },
+              {
+                "rest": true,
+                "beats": 0.5
               }
             ]
           },
@@ -458,6 +462,10 @@
                 "beats": 1,
                 "lyricCue": "ज़िंदगी",
                 "lyricLine": 1
+              },
+              {
+                "rest": true,
+                "beats": 0.5
               }
             ]
           },
@@ -511,6 +519,10 @@
                 "beats": 1,
                 "lyricCue": "जियो",
                 "lyricLine": 2
+              },
+              {
+                "rest": true,
+                "beats": 0.5
               }
             ]
           },
