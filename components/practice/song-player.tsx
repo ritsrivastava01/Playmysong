@@ -110,7 +110,6 @@ export function SongPlayer({ songId }: { songId: string }) {
     void playNext();
   };
 
-  const currentStep = active >= 0 ? steps[active] : undefined;
   const lyricWords = steps.reduce<{ text: string; line: number; start: number; end: number }[]>((words, step, index) => {
     if ("rest" in step || !step.lyricCue) return words;
     const line = step.lyricLine ?? 0;
@@ -120,16 +119,21 @@ export function SongPlayer({ songId }: { songId: string }) {
     return words;
   }, []);
   const activeLyricIndex = lyricWords.findIndex((word) => active >= word.start && active <= word.end);
+  const lyricLines = [...new Set(lyricWords.map((word) => word.line))];
 
   return (
     <section className="w-full overflow-hidden rounded-2xl border border-white/[.08] bg-[#11130f]/90 p-3 sm:p-4">
       {lyricWords.length > 0 && (
         <div aria-label={`${song.title} के बोल`} aria-live="polite" className="mb-4 rounded-xl border border-white/[.08] bg-white/[.035] px-4 py-4 text-center">
-          <div className="flex flex-wrap justify-center gap-x-2 gap-y-2">
-            {lyricWords.map((word, index) => (
-              <span key={`${word.line}-${word.start}`} className={`text-base font-semibold leading-8 transition-colors duration-150 ${index === activeLyricIndex ? "rounded-md bg-[#c8f169]/15 px-1 text-[#c8f169]" : "text-[#777d72]"}`}>
-                {word.text}
-              </span>
+          <div className="space-y-1">
+            {lyricLines.map((line) => (
+              <div key={line} className="flex flex-wrap justify-center gap-x-2 gap-y-1">
+                {lyricWords.map((word, index) => word.line === line ? (
+                  <span key={`${word.line}-${word.start}`} className={`text-base font-semibold leading-8 transition-colors duration-150 ${index === activeLyricIndex ? "rounded-md bg-[#c8f169]/15 px-1 text-[#c8f169]" : "text-[#777d72]"}`}>
+                    {word.text}
+                  </span>
+                ) : null)}
+              </div>
             ))}
           </div>
         </div>
