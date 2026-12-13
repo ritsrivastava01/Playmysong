@@ -10,7 +10,7 @@ const config = rawSongConfig as {
   songs: Array<{
     id: string; title: string; artist: string; category: string; difficulty: string;
     groupId: string; tempo: number; tuning: string; isActive: boolean;
-    tags: string[]; description: string;
+    tags: string[]; description: string; coverImage?: string;
     arrangement: { rows: Array<{ string: string; notes: Array<{ fret: number; beats: number } | { rest: true; beats: number }> }> };
   }>;
 };
@@ -63,12 +63,8 @@ export default async function SongDetailPage({ params }: Props) {
               <span className="rounded-full bg-white/[.07] px-3 py-1.5 text-xs capitalize text-[#e2e6d9]">{song.category.replaceAll("-", " ")}</span>
             </div>
           </div>
-          <div className="order-1 mx-auto grid aspect-square w-36 place-items-center rounded-[28px] border border-[#c8f169]/25 bg-[radial-gradient(circle_at_50%_35%,rgba(200,241,105,.28),rgba(200,241,105,.04)_65%)] shadow-[0_20px_70px_rgba(0,0,0,.25)] sm:order-2 sm:w-full">
-            <div className="relative grid h-24 w-24 place-items-center rounded-full border border-[#c8f169]/30 bg-[#151a10]/80 text-[#c8f169] sm:h-36 sm:w-36">
-              <Guitar size={58} strokeWidth={1.1} className="sm:hidden" />
-              <Guitar size={88} strokeWidth={1.1} className="hidden sm:block" />
-              <span className="absolute -right-2 -top-1 grid h-9 w-9 place-items-center rounded-full bg-[#c8f169] text-[#15190e]"><Music2 size={17}/></span>
-            </div>
+          <div className="order-1 mx-auto grid aspect-square w-36 place-items-center overflow-hidden rounded-[28px] border border-[#c8f169]/25 bg-[#151a10]/80 shadow-[0_20px_70px_rgba(0,0,0,.25)] sm:order-2 sm:w-full">
+            <Image src={song.coverImage || "/images/songs/default-song-cover.svg"} alt="Song artwork" width={320} height={320} priority className="h-full w-full object-contain p-2" />
           </div>
         </div>
       </section>
