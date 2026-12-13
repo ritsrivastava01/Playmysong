@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Pause, Play, RotateCcw } from "lucide-react";
 import { fretNote } from "../../lib/music/notes";
-import { playGuitarNote } from "../../lib/audio/guitar-synth";
+import { playGuitarNote, stopGuitar } from "../../lib/audio/guitar-synth";
 import rawSongConfig from "../../config/songs.json";
 
 type SongNote = { fret: number; beats: number; lyricCue?: string; lyricLine?: number } | { rest: true; beats: number };
@@ -91,6 +91,7 @@ export function SongPlayer({ songId }: { songId: string }) {
             song.playback.sound,
             song.playback.volume,
             Math.max(0.16, durationMs / 1000 * 0.9),
+            stringIndex,
           );
         } catch {
           setError("Sound could not start. Tap Play again.");
