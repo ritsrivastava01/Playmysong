@@ -109,17 +109,6 @@ export function SongPlayer({ songId }: { songId: string }) {
     void playNext();
   };
 
-  const lyricWords = steps.reduce<{ text: string; line: number; start: number; end: number }[]>((words, step, index) => {
-    if ("rest" in step || !step.lyricCue) return words;
-    const line = step.lyricLine ?? 0;
-    const previous = words[words.length - 1];
-    if (previous && previous.text === step.lyricCue && previous.line === line) previous.end = index;
-    else words.push({ text: step.lyricCue, line, start: index, end: index });
-    return words;
-  }, []);
-  const activeLyricIndex = lyricWords.findIndex((word) => active >= word.start && active <= word.end);
-  const lyricLines = [...new Set(lyricWords.map((word) => word.line))];
-
   return (
     <section className="w-full overflow-hidden rounded-2xl border border-white/[.08] bg-[#11130f]/90 p-3 sm:p-4">
       <div className="mb-3 flex items-center justify-between text-[10px] text-[#969b91]">
