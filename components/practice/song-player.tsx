@@ -27,6 +27,8 @@ export function SongPlayer({ songId }: { songId: string }) {
   const timer = useRef<number | null>(null);
   const cursor = useRef(0);
   const cancelled = useRef(false);
+  const playbackStartedAt = useRef(0);
+  const stepStartMs = useRef<number[]>([]);
 
   const steps = useMemo<PlaybackStep[]>(() => {
     if (!song) return [];
@@ -68,6 +70,13 @@ export function SongPlayer({ songId }: { songId: string }) {
     setFinished(false);
     setError("");
     cursor.current = from;
+    playbackStartedAt.current = performance.now();
+    let elapsed = 0;
+    stepStartMs.current = steps.map((step) => {
+      const startAt = elapsed;
+      elapsed += step.beats * 60000 / song.tempo;
+      return startAt;
+    });
 
     const playNext = async () => {
       if (cancelled.current) return;
@@ -105,7 +114,7 @@ export function SongPlayer({ songId }: { songId: string }) {
       timer.current = window.setTimeout(() => {
         cursor.current = index + 1;
         void playNext();
-      }, durationMs);
+      }, Math.max(0, playbackStartedAt.current + stepStartMs.current[index] + durationMs - performance.now()));
     };
 
     void playNext();
