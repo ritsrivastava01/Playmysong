@@ -42,7 +42,7 @@ export default async function SongDetailPage({ params }: Props) {
   return (
     <main className="mx-auto min-h-screen w-full max-w-5xl px-4 pb-[calc(2rem+env(safe-area-inset-bottom))] pt-4 sm:px-7 sm:pt-7">
       <div className="mb-5 flex items-center justify-between">
-        <Link href="/?tab=songs" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/10 px-4 text-sm text-[#d8dccf] transition hover:border-[#c8f169]/40 hover:text-[#c8f169]">
+        <Link href="/songs" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/10 px-4 text-sm text-[#d8dccf] transition hover:border-[#c8f169]/40 hover:text-[#c8f169]">
           <ArrowLeft size={16} /> <span>All songs</span>
         </Link>
         <Link href="/" className="text-sm font-semibold tracking-tight">play<span className="text-[#c8f169]">my</span>song</Link>
