@@ -67,7 +67,7 @@ async function ensureGuitar(tone: GuitarTone, volume: number) {
       limiter.ratio.value = 8;
       limiter.attack.value = 0.003;
       limiter.release.value = 0.15;
-      master.gain.value = Math.max(0, Math.min(1, volume));
+      master.gain.value = Math.max(0, Math.min(1, volume * 3.5));
       node.connect(master);
       master.connect(limiter);
       limiter.connect(ctx.destination);
@@ -90,7 +90,7 @@ async function ensureGuitar(tone: GuitarTone, volume: number) {
     guitar.port.postMessage({ t: "couple", v: tone === "acoustic" ? 0.54 : 0.38 });
     activeTone = tone;
   }
-  if (output) output.gain.setTargetAtTime(Math.max(0, Math.min(1, volume)), ctx.currentTime, 0.015);
+  if (output) output.gain.setTargetAtTime(Math.max(0, Math.min(1, volume * 3.5)), ctx.currentTime, 0.015);
   return { ctx, node: guitar! };
 }
 
