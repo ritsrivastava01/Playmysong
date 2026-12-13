@@ -16,12 +16,12 @@ type LessonGroup = { id: string; number: string; title: string; level: string; s
 const config = rawSongConfig as { songs: Song[]; groups: LessonGroup[] };
 type Tab = "Home" | "Practice" | "Songs" | "Progress";
 const tabs: { id: Tab; icon: typeof House }[] = [
-  { id: "Home", icon: House }, { id: "Practice", icon: Guitar },
-  { id: "Songs", icon: Music2 }, { id: "Progress", icon: Trophy },
+  { id: "Home", icon: House }, { id: "Songs", icon: Music2 },
+  { id: "Practice", icon: Guitar }, { id: "Progress", icon: Trophy },
 ];
 
 export function DailyPracticeApp() {
-  const [tab, setTab] = useState<Tab>("Practice");
+  const [tab, setTab] = useState<Tab>("Home");
   const [groupId, setGroupId] = useState("single-string-basics");
   const [selectedSongId, setSelectedSongId] = useState("happy-birthday");
   const [showFullPractice, setShowFullPractice] = useState(false);
@@ -54,7 +54,7 @@ export function DailyPracticeApp() {
         <button onClick={() => setShowFullPractice((value) => !value)} className="flex w-full items-center justify-between rounded-xl border border-white/10 bg-[#191b18] px-4 py-3 text-left text-xs text-[#aeb3a5]"><span><Guitar size={15} className="mr-2 inline text-[#c8f169]"/>Full fretboard & microphone practice</span><ChevronRight size={15} className={showFullPractice ? "rotate-90" : ""}/></button>{showFullPractice && <PracticePlayer/>}
       </div>}
 
-      {tab === "Songs" && <div className="space-y-4 py-7"><section><p className="text-xs uppercase tracking-widest text-[#a7b987]"><Library size={14} className="mr-2 inline"/>Song library</p><h1 className="text-3xl font-semibold">Find your next tune</h1><p className="mt-2 text-sm text-[#969b91]">Tap a song to open it in Practice.</p></section>
+      {tab === "Songs" && <div className="space-y-4 py-7"><section><p className="text-xs uppercase tracking-widest text-[#a7b987]"><Library size={14} className="mr-2 inline"/>Song library</p><h1 className="text-3xl font-semibold">Find your next tune</h1><p className="mt-2 text-sm text-[#969b91]">Choose a song to open its own lesson and fretboard.</p></section>
         <label className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[.035] px-4 py-3"><Search size={17}/><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search songs, tags or movies..." className="min-w-0 flex-1 bg-transparent text-sm outline-none"/></label>
         <div className="space-y-2">{filtered.map((item) => <Link key={item.id} href={`/songs/${item.id}`} className="flex min-h-[76px] w-full items-center gap-3 rounded-xl border border-white/10 bg-[#191b18] p-3 text-left transition hover:border-[#c8f169]/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c8f169]"><Music2 size={18} className="text-[#c8f169]"/><span className="min-w-0 flex-1"><b className="block truncate text-sm">{item.title}</b><small className="block text-[#858b7e]">{item.artist} · {item.tags.join(", ")}</small></span><ChevronRight size={15}/></Link>)}</div>
       </div>}
