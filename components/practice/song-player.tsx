@@ -7,7 +7,7 @@ import { playGuitarNote } from "../../lib/audio/guitar-synth";
 import { SingleStringFretboard } from "../guitar/single-string-fretboard";
 import rawSongConfig from "../../config/songs.json";
 
-type SongNote = { fret: number; beats: number } | { rest: true; beats: number };
+type SongNote = { fret: number; beats: number; lyricCue?: string } | { rest: true; beats: number };
 type SongRow = { string: string; notes: SongNote[] };
 type Song = {
   id: string; title: string; artist: string; category: string; difficulty: string;
@@ -15,7 +15,7 @@ type Song = {
   tags: string[]; description: string; playback: { sound: "acoustic" | "electric"; volume: number }; arrangement: { rows: SongRow[] };
 };
 const songConfig = rawSongConfig as { songs: Song[] };
-type PlaybackStep = { string: string; fret: number; beats: number; rowIndex: number; noteIndex: number } | { rest: true; beats: number };
+type PlaybackStep = { string: string; fret: number; beats: number; lyricCue?: string; rowIndex: number; noteIndex: number } | { rest: true; beats: number };
 
 const STRING_INDEX: Record<string, number> = { E: 0, A: 1, D: 2, G: 3, B: 4, e: 5 };
 
@@ -34,7 +34,7 @@ export function SongPlayer({ songId }: { songId: string }) {
     return song.arrangement.rows.flatMap((row, rowIndex) =>
       row.notes.map((note, noteIndex): PlaybackStep =>
         "fret" in note
-          ? { string: row.string, fret: note.fret, beats: note.beats, rowIndex, noteIndex }
+          ? { string: row.string, fret: note.fret, beats: note.beats, lyricCue: note.lyricCue, rowIndex, noteIndex }
           : { rest: true, beats: note.beats },
       ),
     );
