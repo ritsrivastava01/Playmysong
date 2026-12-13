@@ -325,31 +325,31 @@
               {
                 "fret": 10,
                 "beats": 1,
-                "lyricCue": "है",
+                "lyricCue": "रही",
                 "lyricLine": 0
               },
               {
                 "fret": 8,
                 "beats": 1,
-                "lyricCue": "रूप",
+                "lyricCue": "रही",
                 "lyricLine": 0
               },
               {
                 "fret": 7,
                 "beats": 1,
-                "lyricCue": "रूप",
+                "lyricCue": "है",
                 "lyricLine": 0
               },
               {
                 "fret": 5,
                 "beats": 1,
-                "lyricCue": "ज़िंदगी",
+                "lyricCue": "रूप",
                 "lyricLine": 0
               },
               {
                 "fret": 7,
                 "beats": 1,
-                "lyricCue": "ज़िंदगी",
+                "lyricCue": "रूप",
                 "lyricLine": 0
               },
               {
@@ -385,7 +385,7 @@
               {
                 "fret": 7,
                 "beats": 1,
-                "lyricCue": "कभी",
+                "lyricCue": "है",
                 "lyricLine": 1
               },
               {
@@ -409,37 +409,37 @@
               {
                 "fret": 12,
                 "beats": 1,
-                "lyricCue": "है",
+                "lyricCue": "कभी",
                 "lyricLine": 1
               },
               {
                 "fret": 10,
                 "beats": 1,
-                "lyricCue": "धूप",
+                "lyricCue": "कभी",
                 "lyricLine": 1
               },
               {
                 "fret": 8,
                 "beats": 1,
+                "lyricCue": "कभी",
+                "lyricLine": 1
+              },
+              {
+                "fret": 7,
+                "beats": 1,
+                "lyricCue": "है",
+                "lyricLine": 1
+              },
+              {
+                "fret": 5,
+                "beats": 1,
                 "lyricCue": "धूप",
                 "lyricLine": 1
               },
               {
                 "fret": 7,
                 "beats": 1,
-                "lyricCue": "ज़िंदगी",
-                "lyricLine": 1
-              },
-              {
-                "fret": 5,
-                "beats": 1,
-                "lyricCue": "ज़िंदगी",
-                "lyricLine": 1
-              },
-              {
-                "fret": 7,
-                "beats": 1,
-                "lyricCue": "ज़िंदगी",
+                "lyricCue": "धूप",
                 "lyricLine": 1
               },
               {
