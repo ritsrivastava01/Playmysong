@@ -1,9 +1,10 @@
-import { instrument, type SoundfontInstrument } from "soundfont-player";
+import { Soundfont } from "smplr";
 
 export type GuitarTone = "acoustic" | "electric";
 
 let audioContext: AudioContext | null = null;
-const instruments = new Map<GuitarTone, Promise<SoundfontInstrument>>();
+type GuitarInstrument = ReturnType<typeof Soundfont>;
+const instruments = new Map<GuitarTone, GuitarInstrument>();
 
 function getContext() {
   const AudioContextClass =
@@ -22,18 +23,19 @@ function loadInstrument(context: AudioContext, tone: GuitarTone) {
   const cached = instruments.get(tone);
   if (cached) return cached;
 
-  // Real sampled notes are fetched lazily from the FluidR3 GM soundfont.
-  // The promise is cached so the samples are loaded only once per instrument.
-  const name = tone === "acoustic" ? "acoustic_guitar_steel" : "electric_guitar_clean";
-  const loading = instrument(context, name, {
-    soundfont: "FluidR3_GM",
-    format: "mp3",
-    destination: context.destination,
-    gain: 1,
+  // smplr uses General MIDI sampled instruments hosted separately from the npm package.
+  const instrument = Soundfont(context, {
+    instrument:
+      tone === "acoustic"
+        ? "acoustic guitar (steel)"
+        : "electric guitar (clean)",
+    volume: 127,
+    velocity: 88,
   });
-  instruments.set(tone, loading);
-  loading.catch(() => instruments.delete(tone));
-  return loading;
+
+  instruments.set(tone, instrument);
+  instrument.ready.catch(() => instruments.delete(tone));
+  return instrument;
 }
 
 export async function playGuitarNote(
@@ -44,19 +46,21 @@ export async function playGuitarNote(
 ) {
   const context = getContext();
 
-  // Resume synchronously from the Play tap to satisfy iOS Safari's audio policy.
-  const resume = context.state === "running" ? Promise.resolve() : context.resume();
-  const loading = loadInstrument(context, tone);
-  await Promise.all([resume, loading]);
+  // Resume from the user's Play tap before awaiting sample loading (iOS Safari policy).
+  const resume =
+    context.state === "running" ? Promise.resolve() : context.resume();
+  const guitar = loadInstrument(context, tone);
+
+  await Promise.all([resume, guitar.ready]);
 
   if (context.state !== "running") {
     throw new Error("Audio is blocked. Allow sound for this site and tap again.");
   }
 
-  const guitar = await loading;
-  const duration = noteDurationSeconds ?? 1.1;
-  guitar.play(midi, context.currentTime, {
-    duration,
-    gain: Math.max(0, Math.min(1, volume)),
+  guitar.output.volume = Math.round(Math.max(0, Math.min(1, volume)) * 127);
+  guitar.start({
+    note: midi,
+    velocity: 88,
+    duration: noteDurationSeconds ?? 1.1,
   });
 }
